@@ -1,0 +1,41 @@
+# ============================================
+# ALLOWLIST ESTRICTO - Solo archivos esenciales
+# Solo se suben: HTML, CSS, JS, assets/, originales/, .htaccess
+# ============================================
+
+# Ignorar todo por defecto
+*
+
+# --- PERMITIR: Archivos raíz ---
+!.gitignore
+!.htaccess
+!README.md
+!*.html
+
+# --- PERMITIR: Carpeta css/ ---
+!css/
+!css/**
+
+# --- PERMITIR: Carpeta js/ ---
+!js/
+!js/**
+
+# --- PERMITIR: Carpeta assets/ ---
+!assets/
+!assets/**
+
+# --- PERMITIR: Carpeta originales/ ---
+!originales/
+!originales/**
+
+# --- Ignorar siempre: Sistema operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
+# --- ignorar Archivo guia de originales ---
+LISTA_ARCHIVOS_REQUERIDOS.txt
+
+# --- ignorar guia de assets ---
+guia-assets.md

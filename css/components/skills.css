@@ -1,0 +1,111 @@
+/*  ==========================================================================
+    Archivo: components/skills.css
+    Descripción: Barras de progreso animadas con gradiente que se
+    llenan al hacer scroll. También incluye estilos para el acordeón
+    de detalles de cada skill creado por accordion.js.
+    ========================================================================== */
+
+.skills__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+    max-width: 43.75rem;
+    margin: 0 auto;
+}
+
+.skill__item {
+    margin-bottom: var(--space-md);
+}
+
+.skill__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-sm);
+    font-size: var(--text-sm);
+}
+
+.skill__name {
+    font-weight: 500;
+}
+
+.skill__percentage {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    margin-left: auto;
+    margin-right: var(--space-sm);
+}
+
+.skill__bar {
+    width: 100%;
+    height: 0.5rem;
+    border-radius: var(--radius-full);
+    background: var(--color-bg-tertiary);
+    overflow: hidden;
+}
+
+.skill__bar-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    width: 0;
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(90deg, var(--color-accent-blue), var(--color-accent));
+    background-size: 200% 100%;
+    animation: gradientShift 2s ease infinite;
+}
+
+.skill__toggle {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    border: 0.0625rem solid var(--color-glass-border);
+    background: var(--color-glass-bg);
+    color: var(--color-accent);
+    font-size: var(--text-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition-fast), border-color var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.skill__toggle:hover {
+    background: var(--color-glass-hover);
+    border-color: var(--color-accent-dim);
+    transform: scale(1.1);
+}
+
+.skill__toggle:active {
+    background: var(--color-accent-dim);
+    border-color: var(--color-accent);
+    transform: scale(0.95);
+}
+
+.skill__toggle-icon {
+    line-height: 1;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.skill__toggle[aria-expanded="true"] .skill__toggle-icon {
+    transform: rotate(45deg);
+}
+
+.skill__detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0;
+}
+
+.skill__detail.is-expanded {
+    max-height: 12.5rem;
+    opacity: 1;
+}
+
+.skill__detail p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    padding: var(--space-sm) 0 0;
+    line-height: 1.6;
+}

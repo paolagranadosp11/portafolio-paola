@@ -1,0 +1,133 @@
+/*  ==========================================================================
+    Archivo: components/header.css
+    Descripción: Estilos del header fijo con navegación. El header
+    cambia de transparente a fondo sólido al hacer scroll mediante
+    la clase .header--scrolled controlada por scroll.js.
+    El menú responsive usa una variable booleana isMenuOpen en menu.js.
+    ========================================================================== */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: var(--space-md) 0;
+    transition: background var(--transition-medium), padding var(--transition-medium);
+}
+
+.header--scrolled {
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(1rem);
+    -webkit-backdrop-filter: blur(1rem);
+    border-bottom: 0.0625rem solid var(--color-glass-border);
+    padding: var(--space-sm) 0;
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+}
+
+.header__logo {
+    font-size: var(--text-xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.header__logo span {
+    color: var(--color-accent);
+}
+
+.nav__list {
+    display: flex;
+    gap: var(--space-lg);
+    align-items: center;
+}
+
+.nav__link {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    padding: var(--space-xs) 0;
+}
+
+/*  Subrayado animado que se expande desde el centro al hacer hover.
+    Usamos pseudo-elemento en vez de border-bottom para tener control
+    total sobre la animación sin afectar el layout. */
+.nav__link::after {
+    content: '';
+    position: absolute;
+    bottom: -0.125rem;
+    left: 50%;
+    width: 0;
+    height: 0.0625rem;
+    background: var(--color-accent);
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav__link:hover {
+    color: var(--color-text-primary);
+}
+
+.nav__link:active {
+    color: var(--color-accent);
+    transform: scale(0.97);
+}
+
+.nav__link:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+/*  Boton de hamburguesa para movil. Solo visible en pantallas
+    pequenas. Controlado por menu.js con la variable isMenuOpen. */
+.menu-toggle {
+    display: none;
+    width: 2rem;
+    height: 2rem;
+    position: relative;
+    z-index: 100;
+}
+
+.menu-toggle:hover {
+    opacity: 0.8;
+}
+
+.menu-toggle:active {
+    opacity: 0.6;
+}
+
+.menu-toggle__line {
+    display: block;
+    width: 100%;
+    height: 0.125rem;
+    background: var(--color-text-primary);
+    position: absolute;
+    left: 0;
+    transition: transform var(--transition-medium), opacity var(--transition-medium);
+}
+
+.menu-toggle__line--top { top: 0.375rem; }
+.menu-toggle__line--mid { top: 0.9375rem; }
+.menu-toggle__line--bot { top: 1.5rem; }
+
+.menu-toggle.is-active .menu-toggle__line--top {
+    transform: rotate(45deg);
+    top: 0.9375rem;
+}
+
+.menu-toggle.is-active .menu-toggle__line--mid {
+    opacity: 0;
+}
+
+.menu-toggle.is-active .menu-toggle__line--bot {
+    transform: rotate(-45deg);
+    top: 0.9375rem;
+}

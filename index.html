@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<!--  ======================================================================
+    Archivo: index.html
+    Descripción: Pagina principal del portfolio profesional de Sandra Paola
+    Granados Pachón. Contiene las 7 secciones obligatorias: Hero, Proyectos,
+    Sobre mi, Servicios, Testimonios, Contacto y Footer.
+    ====================================================================== -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandra Granados | DBA Senior &amp; Cloud Architect</title>
+    <meta name="description" content="Portfolio profesional de Sandra Paola Granados Pachón. DBA Senior especializada en SQL Server, Azure, AWS y Business Intelligence. Más de 10 años de experiencia en administración de bases de datos y cloud computing.">
+    <meta name="author" content="Sandra Paola Granados Pachón">
+
+    <meta property="og:title" content="Sandra Granados | DBA Senior &amp; Cloud Architect">
+    <meta property="og:description" content="Portfolio profesional de Sandra Paola Granados Pachón. DBA Senior con más de 10 años de experiencia en bases de datos, cloud y BI.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sandragranados.dev">
+    <meta property="og:image" content="https://sandragranados.dev/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sandra Granados | DBA Senior &amp; Cloud Architect">
+    <meta name="twitter:description" content="Portfolio profesional de Sandra Paola Granados Pachón. DBA Senior con más de 10 años de experiencia en bases de datos, cloud y BI.">
+    <meta name="twitter:image" content="https://sandragranados.dev/assets/og-image.jpg">
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/components/header.css">
+    <link rel="stylesheet" href="css/components/hero.css">
+    <link rel="stylesheet" href="css/components/projects.css">
+    <link rel="stylesheet" href="css/components/about.css">
+    <link rel="stylesheet" href="css/components/timeline.css">
+    <link rel="stylesheet" href="css/components/services.css">
+    <link rel="stylesheet" href="css/components/skills.css">
+    <link rel="stylesheet" href="css/components/testimonials.css">
+    <link rel="stylesheet" href="css/components/contact.css">
+    <link rel="stylesheet" href="css/components/footer.css">
+    <link rel="stylesheet" href="css/components/preloader.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!--  Enlace de accesibilidad para saltar al contenido principal  -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <!--  Sección: Preloader  -->
+    <div class="preloader flex-center" id="preloader" aria-hidden="true">
+        <div class="preloader__logo"></div>
+        <div class="preloader__text">Cargando</div>
+        <div class="preloader__bar">
+            <div class="preloader__bar-fill" id="preloaderBar"></div>
+        </div>
+    </div>
+
+    <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+    <!--  Sección: Header / Navegación  -->
+    <header class="header" id="header">
+        <div class="header__inner">
+            <a href="#" class="header__logo" title="Ir al inicio">SG<span>.</span></a>
+
+            <button class="menú-toggle" id="menúToggle" aria-label="Abrir menú de navegación" title="Abrir menú">
+                <span class="menú-toggle__line menú-toggle__line--top"></span>
+                <span class="menú-toggle__line menú-toggle__line--mid"></span>
+                <span class="menú-toggle__line menú-toggle__line--bot"></span>
+            </button>
+
+            <nav class="nav" id="nav" aria-label="Navegación principal">
+                <ul class="nav__list">
+                    <li><a href="#hero" class="nav__link" title="Ir a inicio">Inicio</a></li>
+                    <li><a href="#projects" class="nav__link" title="Ver proyectos">Proyectos</a></li>
+                    <li><a href="#about" class="nav__link" title="Conocer sobre mi">Sobre mi</a></li>
+                    <li><a href="#services" class="nav__link" title="Ver servicios">Servicios</a></li>
+                    <li><a href="#testimonials" class="nav__link" title="Leer testimonios">Testimonios</a></li>
+                    <li><a href="#contact" class="nav__link" title="Ir a contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!--  Fin: Header / Navegación  -->
+
+    <main id="main-content">
+    <!--  Sección: Hero  -->
+    <section class="hero flex-center" id="hero" aria-label="Sección principal de bienvenida">
+        <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+
+        <div class="hero__background">
+            <picture>
+                <source srcset="assets/hero-bg.svg" type="image/svg+xml">
+                <img src="assets/hero-bg.svg" alt="Fondo abstracto tecnológico con líneas de datos y azul oscuro" fetchpriority="high">
+            </picture>
+        </div>
+
+        <div class="hero__overlay"></div>
+
+        <div class="hero__content">
+            <div class="hero__badge glass">
+                <span class="hero__badge-dot"></span>
+                Disponible para proyectos
+            </div>
+
+            <h1 class="hero__title">
+                <span class="hero__title-line">Sandra Paola</span>
+                <span class="hero__title-line gradient-text">Granados Pachón</span>
+            </h1>
+
+            <p class="hero__subtitle">
+                DBA Senior &amp; Cloud Architect. MBA en Business Intelligence y Big Data.
+                Transformo datos en decisiones estratégicas para empresas en la nube.
+            </p>
+
+            <div class="hero__actions">
+                <a href="#projects" class="btn btn--primary" title="Ver proyectos realizados">
+                    <svg width="16" height="16" aria-hidden="true"><use href="#icon-grid"/></svg>
+                    Ver proyectos
+                </a>
+                <a href="#contact" class="btn btn--secondary" title="Contactar a Sandra">Contactar</a>
+            </div>
+        </div>
+    </section>
+    <!--  Fin: Hero  -->
+
+    <!--  Sección: Proyectos  -->
+    <section class="section section--alt" id="projects" aria-labelledby="projects-title">
+        <div class="container">
+            <header class="section__header">
+                <span class="section__label">Portfolio</span>
+                <h2 class="section__title" id="projects-title">Proyectos Destacados</h2>
+                <p class="section__description">
+                    Soluciones reales de infraestructura de datos, migraciónes en la nube
+                    y automatización inteligente para empresas líderes.
+                </p>
+            </header>
+
+            <div class="projects__grid" id="projectsGrid"></div>
+        </div>
+    </section>
+    <!--  Fin: Proyectos  -->
+
+    <!--  Sección: Sobre Mí  -->
+    <section class="section" id="about" aria-labelledby="about-title">
+        <div class="container">
+            <header class="section__header">
+                <span class="section__label">Trayectoria</span>
+                <h2 class="section__title" id="about-title">Sobre Mí</h2>
+                <p class="section__description">
+                    Ingeniera de Sistemás con más de 10 años transformando la
+                    gestión de datos en empresas de alto impacto.
+                </p>
+            </header>
+
+            <div class="about__content about__content--responsive">
+                <div class="reveal">
+                    <div class="about__photo-wrapper">
+                        <svg class="about__photo-másk" width="300" height="300" viewBox="0 0 300 300">
+                            <clipPath id="photoClip">
+                                <path id="máskPath" d="M150 10 C220 10 290 80 290 150 C290 220 220 290 150 290 C80 290 10 220 10 150 C10 80 80 10 150 10Z" fill="none" stroke="var(--color-accent)" stroke-width="2"/>
+                            </clipPath>
+                        </svg>
+                        <picture>
+                            <source srcset="assets/foto-perfil.svg" type="image/svg+xml">
+                            <img src="assets/foto-perfil.svg" alt="Fotografia profesional de Sandra Paola Granados Pachón" loading="lazy" class="about__photo-img">
+                        </picture>
+                    </div>
+                    <p class="about__description">
+                        Profesional apasionada por la tecnología, la transformación digital
+                        y la optimización de plataformás empresariales. Especialista en
+                        ambientes criticos de datos, infraestructura cloud y soluciones
+                        de Business Intelligence.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="about__timeline-title">Experiencia Laboral</h3>
+                    <div class="timeline">
+                        <div class="timeline__line">
+                            <div class="timeline__line-progress" id="timelineProgress"></div>
+                        </div>
+
+                        <article class="timeline__item reveal">
+                            <div class="timeline__dot is-active"></div>
+                            <div class="timeline__date">2024 - Actualidad</div>
+                            <h4 class="timeline__role">DBA Senior</h4>
+                            <div class="timeline__company">Dichter &amp; Neira</div>
+                            <p class="timeline__description">
+                                Administración de bases de datos SQL Server y PostgreSQL en entornos
+                                Azure y AWS. Implementación de procesos ETL con Azure Data Factory
+                                y Databricks. Optimización de consultas, tuning y alta disponibilidad.
+                            </p>
+                        </article>
+
+                        <article class="timeline__item reveal">
+                            <div class="timeline__dot"></div>
+                            <div class="timeline__date">2022 - 2024</div>
+                            <h4 class="timeline__role">DBA Senior</h4>
+                            <div class="timeline__company">Dafiti</div>
+                            <p class="timeline__description">
+                                Gestión y monitoreo de bases de datos MySQL, PostgreSQL, Oracle y
+                                MongoDB. Diseño de políticas de respaldo y recuperación. Optimización
+                                de rendimiento con Grafana e Instana.
+                            </p>
+                        </article>
+
+                        <article class="timeline__item reveal">
+                            <div class="timeline__dot"></div>
+                            <div class="timeline__date">2022</div>
+                            <h4 class="timeline__role">Administrador de Sistemás</h4>
+                            <div class="timeline__company">SONDA &mdash; Proyecto Herramientas Brasil</div>
+                            <p class="timeline__description">
+                                Liderazgo técnico en gestión de bases de datos MySQL, Oracle y
+                                SQL Server. Gestión de incidentes, requerimientos y monitoreo
+                                de servidores.
+                            </p>
+                        </article>
+
+                        <article class="timeline__item reveal">
+                            <div class="timeline__dot"></div>
+                            <div class="timeline__date">2021 - 2022</div>
+                            <h4 class="timeline__role">Especialista DBA</h4>
+                            <div class="timeline__company">Infomedia Service / Telefonica</div>
+                            <p class="timeline__description">
+                                Mantenimiento, tuning y seguridad en Oracle y SQL Server.
+                                Migración de bases de datos y creacion de planes de contingencia.
+                            </p>
+                        </article>
+
+                        <article class="timeline__item reveal">
+                            <div class="timeline__dot"></div>
+                            <div class="timeline__date">2014 - 2019</div>
+                            <h4 class="timeline__role">Information Systems Analyst &amp; DBA</h4>
+                            <div class="timeline__company">Gilat Colombia &mdash; MinTIC</div>
+                            <p class="timeline__description">
+                                Administración integral de bases de datos SQL Server y MySQL.
+                                Gestión de reporting services, integración y analysis services.
+                                Documentación tecnica y coordinación de equipos.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about__skills-wrapper">
+                <h3 class="about__skills-title">Habilidades Tecnicas</h3>
+                <div class="skills__grid">
+                    <div class="skill__item reveal">
+                        <div class="skill__header">
+                            <span class="skill__name">SQL Server</span>
+                            <span class="skill__percentage" data-target="95">0%</span>
+                        </div>
+                        <div class="skill__bar">
+                            <div class="skill__bar-fill" data-width="95"></div>
+                        </div>
+                    </div>
+                    <div class="skill__item reveal">
+                        <div class="skill__header">
+                            <span class="skill__name">PostgreSQL</span>
+                            <span class="skill__percentage" data-target="90">0%</span>
+                        </div>
+                        <div class="skill__bar">
+                            <div class="skill__bar-fill" data-width="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill__item reveal">
+                        <div class="skill__header">
+                            <span class="skill__name">Azure &amp; ADF</span>
+                            <span class="skill__percentage" data-target="90">0%</span>
+                        </div>
+                        <div class="skill__bar">
+                            <div class="skill__bar-fill" data-width="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill__item reveal">
+                        <div class="skill__header">
+                            <span class="skill__name">AWS</span>
+                            <span class="skill__percentage" data-target="85">0%</span>
+                        </div>
+                        <div class="skill__bar">
+                            <div class="skill__bar-fill" data-width="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill__item reveal">
+                        <div class="skill__header">
+                            <span class="skill__name">Power BI</span>
+                            <span class="skill__percentage" data-target="85">0%</span>
+                        </div>
+                        <div class="skill__bar">
+                            <div class="skill__bar-fill" data-width="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill__item reveal">
+                        <div class="skill__header">
+                            <span class="skill__name">Oracle &amp; MongoDB</span>
+                            <span class="skill__percentage" data-target="80">0%</span>
+                        </div>
+                        <div class="skill__bar">
+                            <div class="skill__bar-fill" data-width="80"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--  Fin: Sobre Mí  -->
+
+    <!--  Sección: Servicios  -->
+    <section class="section section--alt" id="services" aria-labelledby="services-title">
+        <div class="container">
+            <header class="section__header">
+                <span class="section__label">Servicios</span>
+                <h2 class="section__title" id="services-title">Que Ofrezco</h2>
+                <p class="section__description">
+                    Soluciones integrales de datos y cloud computing para empresas
+                    que buscan escalar con seguridad y eficiencia.
+                </p>
+            </header>
+
+            <ul class="services__grid">
+                <li class="service__card reveal">
+                    <svg class="service__icon" aria-hidden="true"><use href="#icon-database"/></svg>
+                    <h3 class="service__title">Administración de Bases de Datos</h3>
+                    <p class="service__description">
+                        Gestión integral de SQL Server, PostgreSQL, MySQL, Oracle y MongoDB
+                        con alta disponibilidad, respaldos y seguridad.
+                    </p>
+                </li>
+
+                <li class="service__card reveal">
+                    <svg class="service__icon" aria-hidden="true"><use href="#icon-activity"/></svg>
+                    <h3 class="service__title">Optimización y Tuning SQL</h3>
+                    <p class="service__description">
+                        Analisis y mejora de rendimiento de consultas, indices y
+                        estructura de bases de datos para maximizar eficiencia.
+                    </p>
+                </li>
+
+                <li class="service__card reveal">
+                    <svg class="service__icon" aria-hidden="true"><use href="#icon-cloud"/></svg>
+                    <h3 class="service__title">Consultoría Cloud</h3>
+                    <p class="service__description">
+                        Arquitectura y migración de infraestructura en Azure y AWS.
+                        Implementación de soluciones escalables y seguras.
+                    </p>
+                </li>
+
+                <li class="service__card reveal">
+                    <svg class="service__icon" aria-hidden="true"><use href="#icon-clipboard"/></svg>
+                    <h3 class="service__title">Implementación ETL</h3>
+                    <p class="service__description">
+                        Procesos de extracción, transformación y carga con Azure Data
+                        Factory, Databricks y SSIS para integración de datos.
+                    </p>
+                </li>
+
+                <li class="service__card reveal">
+                    <svg class="service__icon" aria-hidden="true"><use href="#icon-chart"/></svg>
+                    <h3 class="service__title">Business Intelligence</h3>
+                    <p class="service__description">
+                        Dashboards interactivos con Power BI, reporting services y
+                        analítica de datos para toma de decisiones.
+                    </p>
+                </li>
+
+                <li class="service__card reveal">
+                    <svg class="service__icon" aria-hidden="true"><use href="#icon-clock"/></svg>
+                    <h3 class="service__title">Automatización de Procesos</h3>
+                    <p class="service__description">
+                        Automatización de tareas de mantenimiento, despliegues y
+                        monitoreo para operaciones de datos eficientes.
+                    </p>
+                </li>
+            </ul>
+        </div>
+    </section>
+    <!--  Fin: Servicios  -->
+
+    <!--  Sección: Testimonios  -->
+    <section class="section" id="testimonials" aria-labelledby="testimonials-title">
+        <div class="container container--narrow">
+            <header class="section__header">
+                <span class="section__label">Testimonios</span>
+                <h2 class="section__title" id="testimonials-title">Lo Que Dicen de Mi</h2>
+                <p class="section__description">
+                    Opiniones de colegas y líderes con los que he trabajado
+                    en proyectos de infraestructura de datos.
+                </p>
+            </header>
+
+            <ul class="testimonials__container" id="testimonialsContainer">
+                <li class="testimonials__slide glass is-active">
+                    <p class="testimonials__text">
+                        "Sandra tiene una capacidad excepcional para diagnosticar y resolver
+                        problemás complejos de rendimiento en bases de datos. Su enfoque
+                        meticuloso y conocimiento técnico profundo la hacen una profesional
+                        invaluable en cualquier equipo de datos."
+                    </p>
+                    <footer>
+                        <strong class="testimonials__author-name">Carlos Mendez</strong>
+                        <span class="testimonials__author-role">CTO en Dichter &amp; Neira</span>
+                    </footer>
+                </li>
+
+                <li class="testimonials__slide glass">
+                    <p class="testimonials__text">
+                        "Trabajar con Sandra en la migración a la nube fue una experiencia
+                        transformadora. Su dominio de Azure y AWS, combinado con su
+                        capacidad de liderazgo técnico, garantizó una transicion sin
+                        contratiempos para toda nuestra infraestructura de datos."
+                    </p>
+                    <footer>
+                        <strong class="testimonials__author-name">Ana Lucia Romero</strong>
+                        <span class="testimonials__author-role">Project Manager en Dafiti</span>
+                    </footer>
+                </li>
+
+                <li class="testimonials__slide glass">
+                    <p class="testimonials__text">
+                        "La automatización ETL que Sandra implementó con Azure Data Factory
+                        redujo nuestros tiempos de procesamiento en un 60%. Su visión
+                        estratégica y conocimiento en Business Intelligence fueron clave
+                        para nuestro departamento de analítica."
+                    </p>
+                    <footer>
+                        <strong class="testimonials__author-name">Andres Felipe Castro</strong>
+                        <span class="testimonials__author-role">Data Lead en SONDA</span>
+                    </footer>
+                </li>
+            </ul>
+
+            <div class="testimonials__indicators" id="testimonialsIndicators">
+                <button class="testimonials__dot is-active" data-index="0" aria-label="Ir al testimonio 1" title="Testimonio 1"></button>
+                <button class="testimonials__dot" data-index="1" aria-label="Ir al testimonio 2" title="Testimonio 2"></button>
+                <button class="testimonials__dot" data-index="2" aria-label="Ir al testimonio 3" title="Testimonio 3"></button>
+            </div>
+
+            <div class="testimonials__progress">
+                <div class="testimonials__progress-bar" id="testimonialsProgressBar"></div>
+            </div>
+        </div>
+    </section>
+    <!--  Fin: Testimonios  -->
+
+    <!--  Sección: Contacto  -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+        <div class="container container--narrow">
+            <header class="section__header">
+                <span class="section__label">Contacto</span>
+                <h2 class="section__title" id="contact-title">Trabajemos Juntos</h2>
+                <p class="section__description">
+                    Si buscas una profesional en datos y cloud computing para tu
+                    próximo proyecto, estaré encantada de conversar.
+                </p>
+            </header>
+
+            <form class="contact__form" id="contactForm" action="https://formspree.io/f/paolagranadosp" method="POST">
+                <div class="form__group">
+                    <label for="formName" class="form__label">Nombre completo</label>
+                    <input type="text" class="form__input" id="formName" name="name" required placeholder="Tu nombre" autocomplete="name" aria-describedby="formNameError">
+                    <span class="form__error" id="formNameError" role="alert" aria-live="polite">El nombre es obligatorio</span>
+                </div>
+
+                <div class="form__group">
+                    <label for="formEmail" class="form__label">Correo electrónico</label>
+                    <input type="email" class="form__input" id="formEmail" name="email" required placeholder="tu@correo.com" autocomplete="email" aria-describedby="formEmailError">
+                    <span class="form__error" id="formEmailError" role="alert" aria-live="polite">Ingresa un correo válido</span>
+                </div>
+
+                <div class="form__group">
+                    <label for="formMessage" class="form__label">Mensaje</label>
+                    <textarea class="form__textarea" id="formMessage" name="message" required placeholder="Cuentame sobre tu proyecto..." rows="5" aria-describedby="formMessageError"></textarea>
+                    <span class="form__error" id="formMessageError" role="alert" aria-live="polite">El mensaje no puede estar vacío</span>
+                </div>
+
+                <button type="submit" class="form__submit" id="formSubmit" title="Enviar mensaje">
+                    Enviar mensaje
+                </button>
+            </form>
+
+            <div class="contact__alt-text">
+                <p class="contact__alt-message">
+                    También puedes escribirme directamente a:
+                </p>
+                <a href="mailto:paolagranadosp@hotmail.com" title="Enviar correo a Sandra" class="contact__alt-email">
+                    paolagranadosp@hotmail.com
+                </a>
+            </div>
+        </div>
+    </section>
+    <!--  Fin: Contacto  -->
+    </main>
+
+    <!--  Sección: Footer  -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <div>
+                <div class="footer__brand">SG<span>.</span></div>
+                <p class="footer__description">
+                    DBA Senior &amp; Cloud Architect. MBA en Business Intelligence
+                    y Big Data. Transformando datos en valor estratégico.
+                </p>
+                <div class="footer__social">
+                    <a href="https://linkedin.com/in/sandragranados" target="_blank" rel="noreferrer" class="footer__social-link flex-center" title="Visitar perfil de LinkedIn de Sandra Granados" aria-label="LinkedIn">
+                        <svg class="footer__social-icon" aria-hidden="true"><use href="#icon-linkedin"/></svg>
+                    </a>
+                    <a href="https://github.com/paolagranadosp11" target="_blank" rel="noreferrer" class="footer__social-link flex-center" title="Visitar perfil de GitHub de Sandra Granados" aria-label="GitHub">
+                        <svg class="footer__social-icon" aria-hidden="true"><use href="#icon-github"/></svg>
+                    </a>
+                    <a href="mailto:paolagranadosp@hotmail.com" class="footer__social-link flex-center" title="Enviar correo a Sandra Granados" aria-label="Correo electrónico">
+                        <svg class="footer__social-icon" aria-hidden="true"><use href="#icon-mail"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer__heading">Servicios</h3>
+                <ul class="footer__links">
+                    <li><a href="#services" class="footer__link" title="Ir a servicios de administración de bases de datos">DBA</a></li>
+                    <li><a href="#services" class="footer__link" title="Ir a servicios cloud">Cloud</a></li>
+                    <li><a href="#services" class="footer__link" title="Ir a servicios de Business Intelligence">BI</a></li>
+                    <li><a href="#services" class="footer__link" title="Ir a servicios ETL">ETL</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="footer__heading">Contacto</h3>
+                <ul class="footer__links">
+                    <li><span class="footer__link footer__link--muted">Bogotá, Colombia</span></li>
+                    <li><a href="tel:+573222296187" class="footer__link" title="Llamar a Sandra Granados">+57 322 229 6187</a></li>
+                    <li><a href="mailto:paolagranadosp@hotmail.com" class="footer__link" title="Enviar correo a Sandra Granados">paolagranadosp@hotmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer__bottom">
+            <span>&copy; <span id="currentYear"></span> Sandra Paola Granados Pachón. Todos los derechos reservados.</span>
+            <button class="footer__back-to-top flex-center" id="backToTop" aria-label="Volver al inicio de la página" title="Volver arriba">
+                <svg aria-hidden="true"><use href="#icon-chevron-up"/></svg>
+            </button>
+        </div>
+    </footer>
+    <!--  Fin: Footer  -->
+
+    <!--  Iconos SVG inline: Phosphor Icons (Duotone) para servicios y redes sociales  -->
+    <svg style="display: none;" aria-hidden="true">
+        <defs>
+            <!--  Icono: Database - Phosphor Duotone  -->
+            <symbol id="icon-database" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M216,80c0,26.51-39.4,48-88,48S40,106.51,40,80s39.4-48,88-48S216,53.49,216,80Z" opacity="0.2"/>
+                <path d="M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64ZM69.61,53.08C85.07,44.65,105.81,40,128,40s42.93,4.65,58.39,13.08C200.12,60.57,208,70.38,208,80s-7.88,19.43-21.61,26.92C170.93,115.35,150.19,120,128,120s-42.93-4.65-58.39-13.08C55.88,99.43,48,89.62,48,80S55.88,60.57,69.61,53.08ZM186.39,202.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z"/>
+            </symbol>
+            <!--  Icono: Pulse (Activity) - Phosphor Duotone  -->
+            <symbol id="icon-activity" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M96,40l33.52,88H56Zm104,88H129.52L160,208Z" opacity="0.2"/>
+                <path d="M240,128a8,8,0,0,1-8,8H204.94l-37.78,75.58A8,8,0,0,1,160,216h-.4a8,8,0,0,1-7.08-5.14L95.35,60.76,63.28,131.31A8,8,0,0,1,56,136H24a8,8,0,0,1,0-16H50.85L88.72,36.69a8,8,0,0,1,14.76.46l57.51,151,31.85-63.71A8,8,0,0,1,200,120h32A8,8,0,0,1,240,128Z"/>
+            </symbol>
+            <!--  Icono: Cloud - Phosphor Duotone  -->
+            <symbol id="icon-cloud" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M240,128a80,80,0,0,1-80,80H72A56,56,0,1,1,85.92,97.74l0,.1A80,80,0,0,1,240,128Z" opacity="0.2"/>
+                <path d="M160,40A88.09,88.09,0,0,0,81.29,88.67,64,64,0,1,0,72,216h88a88,88,0,0,0,0-176Zm0,160H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.11A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,72,72Z"/>
+            </symbol>
+            <!--  Icono: Clipboard - Phosphor Duotone  -->
+            <symbol id="icon-clipboard" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M208,48V216a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V48a8,8,0,0,1,8-8H96a39.83,39.83,0,0,0-8,24v8h80V64a39.83,39.83,0,0,0-8-24h40A8,8,0,0,1,208,48Z" opacity="0.2"/>
+                <path d="M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm72,184H56V48H82.75A47.93,47.93,0,0,0,80,64v8a8,8,0,0,0,8,8h80a8,8,0,0,0,8-8V64a47.93,47.93,0,0,0-2.75-16H200Z"/>
+            </symbol>
+            <!--  Icono: Chart Bar - Phosphor Duotone  -->
+            <symbol id="icon-chart" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M208,40V208H152V40Z" opacity="0.2"/>
+                <path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/>
+            </symbol>
+            <!--  Icono: Clock - Phosphor Duotone  -->
+            <symbol id="icon-clock" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/>
+                <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/>
+            </symbol>
+            <!--  Icono: Grid (Squares Four) - Phosphor Duotone  -->
+            <symbol id="icon-grid" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M112,56v48a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8h48A8,8,0,0,1,112,56Zm88-8H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V56A8,8,0,0,0,200,48Zm-96,96H56a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,104,144Zm96,0H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,200,144Z" opacity="0.2"/>
+                <path d="M200,136H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48ZM104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Z"/>
+            </symbol>
+            <!--  Icono: Chevron Up - Phosphor Duotone  -->
+            <symbol id="icon-chevron-up" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M208,160H48l80-80Z" opacity="0.2"/>
+                <path d="M213.66,154.34l-80-80a8,8,0,0,0-11.32,0l-80,80A8,8,0,0,0,48,168H208a8,8,0,0,0,5.66-13.66ZM67.31,152,128,91.31,188.69,152Z"/>
+            </symbol>
+            <!--  Icono: Envelope (Mail) - Phosphor Duotone  -->
+            <symbol id="icon-mail" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M224,56l-96,88L32,56Z" opacity="0.2"/>
+                <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"/>
+            </symbol>
+            <!--  Icono: LinkedIn - Phosphor Fill  -->
+            <symbol id="icon-linkedin" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z"/>
+            </symbol>
+            <!--  Icono: GitHub - Phosphor Fill  -->
+            <symbol id="icon-github" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M216,104v8a56.06,56.06,0,0,1-48.44,55.47A39.8,39.8,0,0,1,176,192v40a8,8,0,0,1-8,8H104a8,8,0,0,1-8-8V216H72a40,40,0,0,1-40-40A24,24,0,0,0,8,152a8,8,0,0,1,0-16,40,40,0,0,1,40,40,24,24,0,0,0,24,24H96v-8a39.8,39.8,0,0,1,8.44-24.53A56.06,56.06,0,0,1,56,112v-8a58.14,58.14,0,0,1,7.69-28.32A59.78,59.78,0,0,1,69.07,28,8,8,0,0,1,76,24a59.75,59.75,0,0,1,48,24h24a59.75,59.75,0,0,1,48-24,8,8,0,0,1,6.93,4,59.74,59.74,0,0,1,5.37,47.68A58,58,0,0,1,216,104Z"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <script src="js/menú.js" defer></script>
+    <script src="js/accordion.js" defer></script>
+    <script src="js/slider.js" defer></script>
+    <script src="js/projects.js" defer></script>
+    <script src="js/particles.js" defer></script>
+    <script src="js/parallax.js" defer></script>
+    <script src="js/scroll-header.js" defer></script>
+    <script src="js/scroll-timeline.js" defer></script>
+    <script src="js/observer.js" defer></script>
+    <script src="js/ux.js" defer></script>
+    <script src="js/tilt.js" defer></script>
+    <script src="js/form.js" defer></script>
+</body>
+</html>

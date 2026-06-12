@@ -1,0 +1,57 @@
+/*  ==========================================================================
+    Archivo: components/services.css
+    Descripción: Grid de tarjetas de servicio con efecto glassmorphism,
+    iconos SVG y animación hover con elevación.
+    ========================================================================== */
+
+.services__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+    gap: var(--space-lg);
+}
+
+.service__card {
+    padding: var(--space-xl) var(--space-lg);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 0.0625rem solid var(--color-glass-border);
+    background: var(--color-glass-bg);
+}
+
+.service__card:hover {
+    transform: translateY(-0.5rem) scale(1.02);
+    border-color: var(--color-accent-dim);
+    box-shadow: 0 0.75rem 2.5rem rgba(0, 212, 255, 0.15),
+                0 0 1.25rem rgba(0, 212, 255, 0.1);
+}
+
+.service__card:active {
+    transform: translateY(-0.25rem) scale(0.98);
+    transition-duration: 0.1s;
+}
+
+.service__icon {
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto var(--space-md);
+    color: var(--color-accent);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.service__card:hover .service__icon {
+    transform: scale(1.15) rotate(5deg);
+}
+
+.service__title {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-sm);
+}
+
+.service__description {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}

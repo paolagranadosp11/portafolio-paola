@@ -1,0 +1,95 @@
+/*  ==========================================================================
+    Archivo: components/testimonials.css
+    Descripción: Carrusel 3D de testimonios con control de autoplay
+    mediante setInterval y pausa al hacer hover. Los indicadores y
+    la barra de progreso se actualizan desde slider.js.
+    ========================================================================== */
+
+.testimonials__container {
+    position: relative;
+    min-height: 20rem;
+    perspective: 62.5rem;
+}
+
+.testimonials__slide {
+    position: absolute;
+    width: 100%;
+    max-width: 37.5rem;
+    left: 50%;
+    top: 50%;
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-tertiary);
+    border: 0.0625rem solid var(--color-glass-border);
+    transition: transform var(--transition-slow), opacity var(--transition-medium);
+}
+
+.testimonials__indicators {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+}
+
+.testimonials__dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    border: 0.0625rem solid var(--color-text-muted);
+    background: transparent;
+    transition: background var(--transition-fast), border-color var(--transition-fast);
+    padding: var(--space-sm);
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    box-sizing: content-box;
+}
+
+.testimonials__dot:hover {
+    border-color: var(--color-accent-dim);
+}
+
+.testimonials__dot:active {
+    background: var(--color-accent-dim);
+    border-color: var(--color-accent-dim);
+}
+
+.testimonials__dot.is-active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.testimonials__progress {
+    width: 100%;
+    max-width: 37.5rem;
+    height: 0.125rem;
+    background: var(--color-glass-border);
+    border-radius: var(--radius-full);
+    margin: var(--space-md) auto 0;
+    overflow: hidden;
+}
+
+.testimonials__progress-bar {
+    height: 100%;
+    width: 0;
+    background: var(--color-accent);
+    transition: width 0.1s linear;
+}
+
+/*  Estilos de contenido del slide (texto y autor). Movidos desde about.css
+    para mantener cada archivo con su responsabilidad especifica. */
+.testimonials__text {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    margin-bottom: var(--space-md);
+    font-style: italic;
+}
+
+.testimonials__author-name {
+    font-weight: 700;
+}
+
+.testimonials__author-role {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}

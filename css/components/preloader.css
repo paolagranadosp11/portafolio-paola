@@ -1,0 +1,63 @@
+/*  ==========================================================================
+    Archivo: components/preloader.css
+    Descripción: Pantalla de carga inicial con spinner animado y
+    barra de progreso. También incluye la barra de progreso de
+    scroll que es otro indicador global de carga.
+    ========================================================================== */
+
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--color-bg-primary);
+    flex-direction: column;
+    gap: var(--space-lg);
+    transition: opacity var(--transition-slow), visibility var(--transition-slow);
+}
+
+.preloader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.preloader__logo {
+    width: 3.75rem;
+    height: 3.75rem;
+    border: 0.1875rem solid var(--color-accent);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.preloader__text {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.preloader__bar {
+    width: 12.5rem;
+    height: 0.125rem;
+    background: var(--color-glass-border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.preloader__bar-fill {
+    height: 100%;
+    width: 0;
+    background: var(--color-accent);
+    transition: width 0.3s ease;
+}
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99;
+    height: 0.125rem;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-blue));
+    transition: width 0.1s linear;
+}

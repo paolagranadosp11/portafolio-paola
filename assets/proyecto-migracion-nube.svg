@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <!--  Ilustracion: Migracion Cloud - Estilo unDraw con paleta cian  -->
+  <!--  Fondo gradiente oscuro  -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a0f"/>
+      <stop offset="100%" style="stop-color:#1a1a2e"/>
+    </linearGradient>
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d4ff"/>
+      <stop offset="100%" style="stop-color:#1a4b8c"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0099bb"/>
+      <stop offset="100%" style="stop-color:#00d4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+
+  <!--  Servidor local (izquierda)  -->
+  <g transform="translate(120, 200)">
+    <rect x="0" y="0" width="160" height="200" rx="8" fill="#1a1a2e" stroke="#0099bb" stroke-width="2"/>
+    <rect x="16" y="16" width="128" height="32" rx="4" fill="#12121a"/>
+    <circle cx="32" cy="32" r="4" fill="#00ff88"/>
+    <rect x="44" y="28" width="60" height="8" rx="2" fill="#0099bb" opacity="0.5"/>
+    <rect x="16" y="60" width="128" height="32" rx="4" fill="#12121a"/>
+    <circle cx="32" cy="76" r="4" fill="#00ff88"/>
+    <rect x="44" y="72" width="40" height="8" rx="2" fill="#0099bb" opacity="0.5"/>
+    <rect x="16" y="104" width="128" height="32" rx="4" fill="#12121a"/>
+    <circle cx="32" cy="120" r="4" fill="#00ff88"/>
+    <rect x="44" y="116" width="52" height="8" rx="2" fill="#0099bb" opacity="0.5"/>
+    <rect x="16" y="148" width="128" height="32" rx="4" fill="#12121a"/>
+    <circle cx="32" cy="164" r="4" fill="#00d4ff"/>
+    <rect x="44" y="160" width="48" height="8" rx="2" fill="#0099bb" opacity="0.5"/>
+    <text x="80" y="224" text-anchor="middle" fill="#8899aa" font-family="system-ui" font-size="14">On-Premise</text>
+  </g>
+
+  <!--  Flecha de migracion  -->
+  <g transform="translate(320, 280)">
+    <path d="M0,20 L120,20 L110,10 M120,20 L110,30" stroke="url(#arrowGrad)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="60" cy="20" r="16" fill="#00d4ff" opacity="0.15"/>
+    <path d="M52,20 L60,14 L68,20 L60,26 Z" fill="#00d4ff"/>
+    <text x="60" y="52" text-anchor="middle" fill="#00d4ff" font-family="system-ui" font-size="12" font-weight="600">MIGRAR</text>
+  </g>
+
+  <!--  Cloud (derecha)  -->
+  <g transform="translate(480, 160)">
+    <ellipse cx="120" cy="100" rx="120" ry="80" fill="url(#cloudGrad)" opacity="0.15"/>
+    <ellipse cx="100" cy="90" rx="80" ry="50" fill="#1a1a2e" stroke="#00d4ff" stroke-width="2"/>
+    <ellipse cx="140" cy="85" rx="60" ry="40" fill="#1a1a2e" stroke="#00d4ff" stroke-width="2"/>
+    <ellipse cx="120" cy="95" rx="70" ry="45" fill="#1a1a2e" stroke="#00d4ff" stroke-width="2"/>
+    <path d="M80,80 L80,60 Q80,50 90,50 L150,50 Q160,50 160,60 L160,80" fill="none" stroke="#00d4ff" stroke-width="2" stroke-dasharray="4,4"/>
+    <circle cx="100" cy="70" r="6" fill="#00d4ff" opacity="0.8"/>
+    <circle cx="140" cy="65" r="6" fill="#00d4ff" opacity="0.8"/>
+    <circle cx="120" cy="75" r="6" fill="#00d4ff" opacity="0.8"/>
+    <text x="120" y="140" text-anchor="middle" fill="#00d4ff" font-family="system-ui" font-size="14" font-weight="600">Azure / AWS</text>
+  </g>
+
+  <!--  Datos flotando  -->
+  <g opacity="0.6">
+    <rect x="340" y="240" width="40" height="24" rx="4" fill="#00d4ff" opacity="0.3"/>
+    <text x="360" y="256" text-anchor="middle" fill="#00d4ff" font-family="monospace" font-size="10">SQL</text>
+    <rect x="380" y="300" width="40" height="24" rx="4" fill="#00d4ff" opacity="0.3"/>
+    <text x="400" y="316" text-anchor="middle" fill="#00d4ff" font-family="monospace" font-size="10">ETL</text>
+    <rect x="340" y="340" width="40" height="24" rx="4" fill="#00d4ff" opacity="0.3"/>
+    <text x="360" y="356" text-anchor="middle" fill="#00d4ff" font-family="monospace" font-size="10">BI</text>
+  </g>
+
+  <!--  Lineas de conexion decorativas  -->
+  <g stroke="#00d4ff" stroke-width="1" opacity="0.2">
+    <line x1="0" y1="100" x2="800" y2="100"/>
+    <line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="0" y1="500" x2="800" y2="500"/>
+    <line x1="200" y1="0" x2="200" y2="600"/>
+    <line x1="400" y1="0" x2="400" y2="600"/>
+    <line x1="600" y1="0" x2="600" y2="600"/>
+  </g>
+</svg>

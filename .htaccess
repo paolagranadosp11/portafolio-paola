@@ -1,0 +1,78 @@
+#  ==========================================================================
+#  Archivo: .htaccess
+#  Descripcion: Configuracion de cache y compresion para el portfolio.
+#  Optimizado para maximizar la puntuacion de Lighthouse en Rendimiento.
+#  --------------------------------------------------------------------------
+#  Estrategia:
+#  - Cachear assets estaticos (imagenes, CSS, JS, fuentes) por 1 ano.
+#  - Cachear HTML por 1 hora (tiempo suficiente para sesiones de usuario).
+#  - Comprimir con Brotli si disponible, sino Gzip.
+#  ==========================================================================
+
+#  Activar mod_rewrite, mod_expires y mod_deflate si estan disponibles.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
+
+#  --------------------------------------------------------------------------
+#  Cabeceras de cache (mod_expires)
+#  Descripcion: Define tiempos de expiracion para cada tipo de recurso.
+#  Por que: Un cache agresivo en assets mejora drastricamente el tiempo
+#  de carga en visitas recurrentes, un punto clave de Lighthouse.
+#  --------------------------------------------------------------------------
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+
+    #  HTML: 1 hora. Suficiente para que los cambios se reflejen sin
+    #  forzar recarga completa en cada visita.
+    ExpiresByType text/html "access plus 1 hour"
+
+    #  CSS y JS: 1 ano. Al tener nombres estaticos, el cache largo
+    #  es seguro. Si cambiamos un archivo, se invalida manualmente.
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+
+    #  Imagenes: 1 ano. Las imagenes optimizadas no cambian entre deploys.
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+
+    #  Fuentes: 1 ano. Las fuentes de Google Fonts se cachean localmente.
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+
+    #  Iconos: 1 ano.
+    ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
+
+#  --------------------------------------------------------------------------
+#  Compresion (mod_deflate / mod_brotli)
+#  Descripcion: Comprime los recursos transferidos para reducir el peso
+#  de la pagina. Brotli tiene mejor ratio que Gzip.
+#  --------------------------------------------------------------------------
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE image/svg+xml
+    AddOutputFilterByType DEFLATE application/json
+</IfModule>
+
+#  --------------------------------------------------------------------------
+#  Cabeceras de seguridad (mod_headers)
+#  Descripcion: Previene clickjacking y otros vectores de ataque.
+#  --------------------------------------------------------------------------
+
+<IfModule mod_headers.c>
+    #  Proteccion contra clickjacking.
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    #  Prevencion de MIME-type sniffing.
+    Header always set X-Content-Type-Options "nosniff"
+
+    #  Control de cache para navegadores.
+    Header always set Cache-Control "public, immutable"
+</IfModule>
