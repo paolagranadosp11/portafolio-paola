@@ -3,7 +3,6 @@
     Descripcion: Efecto 3D tilt en las cards de proyectos.
     Al mover el mouse sobre una card, esta se inclina en 3D
     siguiendo la posicion del cursor.
-    NOTA: Generado con asistencia de IA (opencode).
     --------------------------------------------------------------------------
     Orden: 1. Constantes -> 2. Variables -> 3. Funciones ->
     4. Asignacion de eventos

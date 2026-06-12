@@ -3,7 +3,6 @@
     Descripción: Controla la barra de progreso de la línea de tiempo
     y activa los dots al hacer scroll.
     Responsabilidad unica: Timeline progress + dots.
-    NOTA: Generado con asistencia de IA (opencode).
     --------------------------------------------------------------------------
     Orden: 1. Constantes -> 2. Funciones -> 3. Asignacion de eventos
     ========================================================================== */

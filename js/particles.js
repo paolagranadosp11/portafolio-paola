@@ -3,7 +3,6 @@
     Descripción: Sistema de partículas animadas para el hero canvas.
     Las partículas se conectan entre sí y con el cursor del mouse.
     La animación se pausa cuando el hero no es visible para ahorrar CPU.
-    NOTA: Generado con asistencia de IA (opencode).
     --------------------------------------------------------------------------
     Orden: 1. Constantes -> 2. Variables -> 3. Funciones -> 4. Asignacion
     ========================================================================== */

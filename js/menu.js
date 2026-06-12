@@ -3,7 +3,6 @@
     Descripción: Controla el menú de navegación responsive. Usa la
     variable booleana isMenuOpen para trackear el estado y la clase
     .is-open en el nav para la animación.
-    NOTA: Generado con asistencia de IA (opencode).
     --------------------------------------------------------------------------
     Orden: 1. Constantes -> 2. Variable booleana -> 3. Funciones ->
     4. Asignacion de eventos

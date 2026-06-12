@@ -3,7 +3,6 @@
     Descripcion: Efecto parallax sutil en el hero background usando
     IntersectionObserver y transform. El fondo del hero se mueve
     a diferente velocidad que el contenido al hacer scroll.
-    NOTA: Generado con asistencia de IA (opencode).
     --------------------------------------------------------------------------
     Orden: 1. Constantes -> 2. Funciones -> 3. Asignacion de eventos
     ========================================================================== */

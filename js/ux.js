@@ -3,7 +3,6 @@
     Descripcion: Utilidades de UX del portfolio: preloader, back-to-top
     y actualizacion del ano actual en el footer.
     Responsabilidades: (1) Preloader, (2) Back-to-top, (3) Año actual.
-    NOTA: Generado con asistencia de IA (opencode).
     --------------------------------------------------------------------------
     Orden: 1. Constantes -> 2. Funciones -> 3. Asignacion de eventos
     ========================================================================== */

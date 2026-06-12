@@ -3,7 +3,6 @@
     Descripcion: Validacion en tiempo real del formulario de contacto.
     Verifica nombre, email y mensaje en blur y al escribir.
     Envia con fetch a Formspree.
-    NOTA: Generado con asistencia de IA (opencode).
     --------------------------------------------------------------------------
     Orden: 1. Constantes -> 2. Variables -> 3. Funciones ->
     4. Asignacion de eventos

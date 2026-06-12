@@ -3,7 +3,6 @@
     Descripción: Acordeón interactivo para la sección de habilidades.
     Cada panel se expande/colapsa al hacer clic en su encabezado.
     Usa la convencion 'has' para variables booleanas.
-    NOTA: Generado con asistencia de IA (opencode).
     --------------------------------------------------------------------------
     Orden: 1. Constantes -> 2. Variable -> 3. Funciones -> 4. Inicializacion
     ========================================================================== */

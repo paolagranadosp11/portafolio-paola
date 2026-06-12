@@ -3,7 +3,6 @@
     Descripcion: Efectos relacionados con scroll en el header.
     Responsabilidades: (1) Header opaco al scrollear, (2) Barra de
     progreso de scroll.
-    NOTA: Generado con asistencia de IA (opencode).
     --------------------------------------------------------------------------
     Orden: 1. Constantes -> 2. Funciones -> 3. Asignacion de eventos
     ========================================================================== */

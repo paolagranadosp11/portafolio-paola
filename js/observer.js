@@ -5,7 +5,6 @@
     las barras de skills.
     Responsabilidades: (1) Reveals con IntersectionObserver,
     (2) Contadores animados de skills.
-    NOTA: Generado con asistencia de IA (opencode).
     --------------------------------------------------------------------------
     Orden: 1. Constantes -> 2. Funciones -> 3. Inicializacion
     ========================================================================== */

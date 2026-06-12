@@ -2,7 +2,6 @@
     Archivo: slider.js
     Descripción: Carrusel 3D de testimonios con reproducción automática
     mediante setInterval y pausa al hacer hover.
-    NOTA: Generado con asistencia de IA (opencode).
     --------------------------------------------------------------------------
     Orden: 1. Constantes -> 2. Variables -> 3. Funciones ->
     4. Asignacion de eventos

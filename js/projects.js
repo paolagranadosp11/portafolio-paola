@@ -3,7 +3,6 @@
     Descripción: Genera las cards del grid de proyectos con formato
     CoverFlow 3D. Cada card usa etiqueta <picture> con WEBP, JPG y
     SVG fallback. Los datos incluyen título, categoría, descripción.
-    NOTA: Generado con asistencia de IA (opencode).
     --------------------------------------------------------------------------
     Orden: 1. Constantes -> 2. Datos -> 3. Funciones -> 4. Inicializacion
     ========================================================================== */
