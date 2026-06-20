@@ -1,15 +1,20 @@
 /*  ==========================================================================
     Archivo: animations.css
-    Descripción: Keyframes base para animaciones que se reutilizan en
-    todo el proyecto. Separado de base.css para mantener el limite
-    de 300 líneas por archivo.
+    Descripción: Keyframes para animaciones reutilizables en todo el proyecto.
+    Separado de base.css para mantener el límite de 300 líneas por archivo.
+    Incluye bloque de prefers-reduced-motion que desactiva el movimiento.
+
+    Orden: 1. Keyframes de entrada -> 2. Keyframes de estado ->
+    3. Keyframes decorativos -> 4. Media prefers-reduced-motion
     ========================================================================== */
 
+/* Entrada básica con opacidad */
 @keyframes fadeIn {
     from { opacity: 0; }
-    to { opacity: 1; }
+    to   { opacity: 1; }
 }
 
+/* Entrada desde abajo con opacidad */
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -21,10 +26,11 @@
     }
 }
 
+/* Entrada con escala desde ligeramente reducido */
 @keyframes fadeInScale {
     from {
         opacity: 0;
-        transform: scale(0.9);
+        transform: scale(0.92);
     }
     to {
         opacity: 1;
@@ -32,6 +38,7 @@
     }
 }
 
+/* Entrada desde la izquierda */
 @keyframes slideInLeft {
     from {
         opacity: 0;
@@ -43,6 +50,7 @@
     }
 }
 
+/* Entrada desde la derecha */
 @keyframes slideInRight {
     from {
         opacity: 0;
@@ -54,37 +62,158 @@
     }
 }
 
-@keyframes glowPulse {
-    0%, 100% { box-shadow: 0 0 1.25rem rgba(0, 212, 255, 0.1); }
-    50% { box-shadow: 0 0 1.875rem rgba(0, 212, 255, 0.25); }
+/*  Reveal con desenfoque — más cinematográfico que un simple fade.
+    Úsado en el hero subtitle y elementos de primera vista. */
+@keyframes blurReveal {
+    from {
+        opacity: 0;
+        filter: blur(0.5rem);
+        transform: translateY(1.5rem);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
 }
 
-@keyframes gradientShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+/*  Aparición con brillo — para tarjetas de servicios al entrar */
+@keyframes glowIn {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+        box-shadow: 0 0 0 rgba(0, 212, 255, 0);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 1.5rem rgba(0, 212, 255, 0.08);
+    }
 }
 
+/* Rotación completa para el preloader */
 @keyframes spin {
     to { transform: rotate(360deg); }
 }
 
-@keyframes wave {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-0.5rem); }
-}
-
+/* Flotación suave para elementos decorativos */
 @keyframes float {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-0.625rem); }
+    50%       { transform: translateY(-0.625rem); }
 }
 
+/* Pulso de brillo — para el dot de disponibilidad en el hero */
+@keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 1.25rem rgba(0, 212, 255, 0.1); }
+    50%       { box-shadow: 0 0 2rem rgba(0, 212, 255, 0.35); }
+}
+
+/* Desplazamiento de fondo para gradientes animados */
+@keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/*  Shimmer de barrido — para bordes y elementos de carga.
+    Requiere background-size: 200% en el elemento. */
 @keyframes shimmer {
-    0% { background-position: -200% 0; }
+    0%   { background-position: -200% 0; }
     100% { background-position: 200% 0; }
 }
 
+/* Pulsación de borde — para cards en estado activo */
 @keyframes borderGlow {
     0%, 100% { border-color: rgba(0, 212, 255, 0.2); }
-    50% { border-color: rgba(0, 212, 255, 0.5); }
+    50%       { border-color: rgba(0, 212, 255, 0.55); }
+}
+
+/*  Pulso de punto activo — para dots de timeline y testimonios.
+    Crea un anillo que se expande y desvanece. */
+@keyframes dotPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.5);
+    }
+    70% {
+        box-shadow: 0 0 0 0.6rem rgba(0, 212, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 212, 255, 0);
+    }
+}
+
+/*  Aurora ambiental — movimiento muy lento del fondo del hero.
+    Usa background-position para animar el gradiente. */
+@keyframes auroraShift {
+    0%   { background-position: 0% 50%; }
+    33%  { background-position: 60% 20%; }
+    66%  { background-position: 100% 80%; }
+    100% { background-position: 0% 50%; }
+}
+
+/*  Parpadeo del cursor de texto para el efecto typewriter */
+@keyframes caretBlink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+}
+
+/*  Neon trail — la barra de skill "se llena" con un brillo cian
+    que recorre el track de izquierda a derecha. */
+@keyframes neonFill {
+    from { transform: scaleX(0); transform-origin: left center; }
+    to   { transform: scaleX(1); transform-origin: left center; }
+}
+
+/*  Breve destello al completarse la barra de skill */
+@keyframes skillComplete {
+    0%   { box-shadow: 0 0 0 rgba(0, 212, 255, 0); }
+    50%  { box-shadow: 0 0 1rem rgba(0, 212, 255, 0.6); }
+    100% { box-shadow: 0 0 0.25rem rgba(0, 212, 255, 0.2); }
+}
+
+/*  Ola suave — para la línea de separación del timeline */
+@keyframes wave {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-0.5rem); }
+}
+
+/*  Escala vertical de abajo hacia arriba — para la línea del timeline.
+    El elemento debe tener transform-origin: top center. */
+@keyframes scaleYReveal {
+    from { transform: scaleY(0); }
+    to   { transform: scaleY(1); }
+}
+
+/*  Aparición tipo máscara de clip-path — para textos grandes.
+    El contenedor padre debe tener overflow: hidden. */
+@keyframes clipRevealUp {
+    from { transform: translateY(110%); }
+    to   { transform: translateY(0); }
+}
+
+/* =========================================================================
+   Accesibilidad: desactiva el movimiento para usuarios sensibles.
+   Solo se conservan cambios de opacidad y color que ayudan a la comprensión.
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+    @keyframes fadeIn        { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeInUp      { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeInScale   { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideInLeft   { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideInRight  { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes blurReveal    { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes glowIn        { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes float         { from { } to { } }
+    @keyframes glowPulse     { from { } to { } }
+    @keyframes gradientShift { from { } to { } }
+    @keyframes shimmer       { from { } to { } }
+    @keyframes borderGlow    { from { } to { } }
+    @keyframes dotPulse      { from { } to { } }
+    @keyframes auroraShift   { from { } to { } }
+    @keyframes neonFill      { from { transform: scaleX(1); } to { transform: scaleX(1); } }
+    @keyframes skillComplete { from { } to { } }
+    @keyframes scaleYReveal  { from { transform: scaleY(1); } to { transform: scaleY(1); } }
+    @keyframes clipRevealUp  { from { transform: translateY(0); } to { transform: translateY(0); } }
+    @keyframes caretBlink    { from { opacity: 1; } to { opacity: 1; } }
+    @keyframes spin          { from { } to { } }
 }

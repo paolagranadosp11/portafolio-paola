@@ -8,7 +8,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0a0f">
     <title>Sandra Granados | DBA Senior &amp; Cloud Architect</title>
     <meta name="description" content="Portfolio profesional de Sandra Paola Granados Pachón. DBA Senior especializada en SQL Server, Azure, AWS y Business Intelligence. Más de 10 años de experiencia en administración de bases de datos y cloud computing.">
     <meta name="author" content="Sandra Paola Granados Pachón">
@@ -17,27 +18,26 @@
     <meta property="og:description" content="Portfolio profesional de Sandra Paola Granados Pachón. DBA Senior con más de 10 años de experiencia en bases de datos, cloud y BI.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sandragranados.dev">
-    <meta property="og:image" content="https://sandragranados.dev/assets/og-image.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Sandra Granados | DBA Senior &amp; Cloud Architect">
     <meta name="twitter:description" content="Portfolio profesional de Sandra Paola Granados Pachón. DBA Senior con más de 10 años de experiencia en bases de datos, cloud y BI.">
-    <meta name="twitter:image" content="https://sandragranados.dev/assets/og-image.jpg">
 
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <link rel="apple-touch-icon" href="assets/favicon.svg">
+    <link rel="icon" type="image/png" href="assets/memoji-paola.png">
+    <link rel="apple-touch-icon" href="assets/memoji-paola.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/components/header.css">
     <link rel="stylesheet" href="css/components/hero.css">
-    <link rel="stylesheet" href="css/components/projects.css">
+
+    <link rel="stylesheet" href="css/components/carousel.css">
+    <link rel="stylesheet" href="css/components/video-reel.css">
     <link rel="stylesheet" href="css/components/about.css">
     <link rel="stylesheet" href="css/components/timeline.css">
     <link rel="stylesheet" href="css/components/services.css">
@@ -47,11 +47,19 @@
     <link rel="stylesheet" href="css/components/footer.css">
     <link rel="stylesheet" href="css/components/preloader.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/cursor.css">
 </head>
 <body>
 
     <!--  Enlace de accesibilidad para saltar al contenido principal  -->
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <!--  Cursor personalizado — solo visible en dispositivos con puntero fino.
+          En móvil el CSS y JS lo deshabilitan automáticamente.  -->
+    <div class="cursor" id="cursor" aria-hidden="true">
+        <div class="cursor__ring"></div>
+    </div>
+    <div class="cursor__dot" id="cursorDot" aria-hidden="true"></div>
 
     <!--  Sección: Preloader  -->
     <div class="preloader flex-center" id="preloader" aria-hidden="true">
@@ -67,12 +75,17 @@
     <!--  Sección: Header / Navegación  -->
     <header class="header" id="header">
         <div class="header__inner">
-            <a href="#" class="header__logo" title="Ir al inicio">SG<span>.</span></a>
+            <a href="#" class="header__logo" title="Ir al inicio">
+                <picture class="header__logo-picture">
+                    <source srcset="assets/memoji-paola.webp" type="image/webp">
+                    <img src="assets/memoji-paola.png" alt="Memoji de Sandra Paola Granados" class="header__logo-img">
+                </picture>
+            </a>
 
-            <button class="menú-toggle" id="menúToggle" aria-label="Abrir menú de navegación" title="Abrir menú">
-                <span class="menú-toggle__line menú-toggle__line--top"></span>
-                <span class="menú-toggle__line menú-toggle__line--mid"></span>
-                <span class="menú-toggle__line menú-toggle__line--bot"></span>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" title="Abrir menú">
+                <span class="menu-toggle__line menu-toggle__line--top"></span>
+                <span class="menu-toggle__line menu-toggle__line--mid"></span>
+                <span class="menu-toggle__line menu-toggle__line--bot"></span>
             </button>
 
             <nav class="nav" id="nav" aria-label="Navegación principal">
@@ -90,60 +103,210 @@
     <!--  Fin: Header / Navegación  -->
 
     <main id="main-content">
-    <!--  Sección: Hero  -->
-    <section class="hero flex-center" id="hero" aria-label="Sección principal de bienvenida">
+    <section class="hero" id="hero" aria-label="Sección principal de bienvenida">
+        <!--  Video de fondo con opacidad reducida para que las partículas se vean por encima  -->
+        <div class="hero__video-bg" aria-hidden="true">
+            <video
+                class="hero__video"
+                id="heroBgVideo"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="none">
+                <source src="assets/hero-video.webm" type="video/webm">
+                <source src="assets/hero-video.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!--  Canvas de partículas — z-index superior al video, reacciona al mouse  -->
         <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
 
-        <div class="hero__background">
-            <picture>
-                <source srcset="assets/hero-bg.svg" type="image/svg+xml">
-                <img src="assets/hero-bg.svg" alt="Fondo abstracto tecnológico con líneas de datos y azul oscuro" fetchpriority="high">
-            </picture>
-        </div>
+        <!--  Glows de profundidad sobre el canvas  -->
+        <div class="hero__glow hero__glow--1" aria-hidden="true"></div>
+        <div class="hero__glow hero__glow--2" aria-hidden="true"></div>
 
         <div class="hero__overlay"></div>
 
-        <div class="hero__content">
-            <div class="hero__badge glass">
-                <span class="hero__badge-dot"></span>
-                Disponible para proyectos
+        <div class="hero__grid container">
+            <div class="hero__left">
+                <div class="hero__memoji-wrap">
+                    <img src="assets/memoji.gif" alt="Memoji animado de Sandra Paola Granados" class="hero__memoji" loading="eager">
+                </div>
             </div>
+            <div class="hero__right">
+                <h1 class="hero__title">
+                    Sandra <span class="gradient-text">Granados</span>
+                </h1>
 
-            <h1 class="hero__title">
-                <span class="hero__title-line">Sandra Paola</span>
-                <span class="hero__title-line gradient-text">Granados Pachón</span>
-            </h1>
+                <p class="hero__subtitle" id="heroSubtitle">
+                    DBA Senior &amp; Cloud Architect. MBA en Business Intelligence y Big Data.
+                    Transformo datos en decisiones estratégicas para empresas en la nube.
+                </p>
 
-            <p class="hero__subtitle">
-                DBA Senior &amp; Cloud Architect. MBA en Business Intelligence y Big Data.
-                Transformo datos en decisiones estratégicas para empresas en la nube.
-            </p>
-
-            <div class="hero__actions">
-                <a href="#projects" class="btn btn--primary" title="Ver proyectos realizados">
-                    <svg width="16" height="16" aria-hidden="true"><use href="#icon-grid"/></svg>
-                    Ver proyectos
-                </a>
-                <a href="#contact" class="btn btn--secondary" title="Contactar a Sandra">Contactar</a>
+                <div class="hero__actions">
+                    <a href="#projects" class="btn btn--primary" title="Ver proyectos realizados">
+                        <svg width="16" height="16" aria-hidden="true"><use href="#icon-grid"/></svg>
+                        Ver proyectos
+                    </a>
+                    <a href="#contact" class="btn btn--secondary" title="Contactar a Sandra">Contactar</a>
+                </div>
             </div>
         </div>
     </section>
     <!--  Fin: Hero  -->
 
-    <!--  Sección: Proyectos  -->
-    <section class="section section--alt" id="projects" aria-labelledby="projects-title">
-        <div class="container">
-            <header class="section__header">
-                <span class="section__label">Portfolio</span>
-                <h2 class="section__title" id="projects-title">Proyectos Destacados</h2>
-                <p class="section__description">
-                    Soluciones reales de infraestructura de datos, migraciónes en la nube
-                    y automatización inteligente para empresas líderes.
-                </p>
-            </header>
+    <!--  Sección: Proyectos — Carrusel cinematográfico con medios reales  -->
+    <section class="section section--alt projects-section" id="projects" aria-labelledby="projects-title">
+        <header class="section__header container">
+            <span class="section__label">Portfolio</span>
+            <h2 class="section__title" id="projects-title">Proyectos Destacados</h2>
+            <p class="section__description">
+                Soluciones reales de infraestructura de datos, migraciones en la nube
+                y automatización inteligente para empresas líderes.
+            </p>
+        </header>
 
-            <div class="projects__grid" id="projectsGrid"></div>
+        <!--  Carrusel de proyectos — pantalla completa con medios reales  -->
+        <div class="carousel" id="projectsCarousel" role="region" aria-label="Carrusel de proyectos" aria-roledescription="carousel">
+
+            <!--  Track de slides  -->
+            <div class="carousel__track" id="carouselTrack">
+
+                <!--  Slide 1: Migración Cloud Azure — video horizontal  -->
+                <article class="carousel__slide" role="group" aria-roledescription="slide" aria-label="1 de 4: Migración Cloud Azure">
+                    <div class="carousel__media">
+                        <video
+                            class="carousel__video"
+                            muted
+                            loop
+                            playsinline
+                            preload="none">
+                            <source src="assets/proyecto-migracion.webm" type="video/webm">
+                            <source src="assets/proyecto-migracion.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="carousel__info glass">
+                        <span class="carousel__category">Cloud Computing</span>
+                        <h3 class="carousel__slide-title">Migración Cloud Azure</h3>
+                        <p class="carousel__slide-desc">
+                            Migración completa de infraestructura crítica on-premise a Microsoft Azure para Dichter &amp; Neira.
+                            Arquitectura de datos híbrida de alta disponibilidad con SQL Server Managed Instance,
+                            orquestación mediante Azure Data Factory y analítica avanzada con Databricks.
+                        </p>
+                        <ul class="carousel__tags">
+                            <li>Azure</li><li>SQL Server</li><li>Databricks</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!--  Slide 2: Data Warehouse Corporativo — video horizontal  -->
+                <article class="carousel__slide" role="group" aria-roledescription="slide" aria-label="2 de 4: Data Warehouse Corporativo">
+                    <div class="carousel__media">
+                        <video
+                            class="carousel__video"
+                            muted
+                            loop
+                            playsinline
+                            preload="none">
+                            <source src="assets/proyecto-datawarehouse.webm" type="video/webm">
+                            <source src="assets/proyecto-datawarehouse.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="carousel__info glass">
+                        <span class="carousel__category">Business Intelligence</span>
+                        <h3 class="carousel__slide-title">Data Warehouse Corporativo</h3>
+                        <p class="carousel__slide-desc">
+                            Diseño e implementación integral de Data Warehouse empresarial para Dafiti.
+                            Modelado dimensional avanzado con esquemas en estrella, flujos de integración y
+                            depuración con SSIS, y dashboards interactivos avanzados en Power BI para toma de decisiones ejecutivas.
+                        </p>
+                        <ul class="carousel__tags">
+                            <li>Power BI</li><li>SSIS</li><li>PostgreSQL</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!--  Slide 3: Automatización ETL — video vertical optimizado  -->
+                <article class="carousel__slide" role="group" aria-roledescription="slide" aria-label="3 de 4: Automatización ETL">
+                    <div class="carousel__media">
+                        <video
+                            class="carousel__video"
+                            muted
+                            loop
+                            playsinline
+                            preload="none">
+                            <source src="assets/proyecto-etl.webm" type="video/webm">
+                            <source src="assets/proyecto-etl.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="carousel__info glass">
+                        <span class="carousel__category">Data Engineering</span>
+                        <h3 class="carousel__slide-title">Automatización ETL</h3>
+                        <p class="carousel__slide-desc">
+                            Construcción y orquestación de pipelines ETL automatizados en Azure Data Factory y Python para SONDA.
+                            Optimización de flujos de ingesta de datos masiva que redujo los tiempos de procesamiento en un 60%
+                            y garantizó la replicación e integridad transaccional de la información.
+                        </p>
+                        <ul class="carousel__tags">
+                            <li>ADF</li><li>ETL</li><li>Python</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!--  Slide 4: Optimización SQL — video vertical + imagen  -->
+                <article class="carousel__slide" role="group" aria-roledescription="slide" aria-label="4 de 4: Optimización SQL">
+                    <div class="carousel__media">
+                        <video
+                            class="carousel__video"
+                            muted
+                            loop
+                            playsinline
+                            preload="none">
+                            <source src="assets/proyecto-optimizacion.webm" type="video/webm">
+                            <source src="assets/proyecto-optimizacion.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="carousel__info glass">
+                        <span class="carousel__category">Performance Tuning</span>
+                        <h3 class="carousel__slide-title">Optimización SQL</h3>
+                        <p class="carousel__slide-desc">
+                            Auditoría, tuning y optimización avanzada de consultas complejas y planes de ejecución en SQL Server.
+                            Diagnóstico proactivo con Grafana e indexación estratégica que eliminó bloqueos crónicos en
+                            bases de datos transaccionales con más de 10 millones de registros.
+                        </p>
+                        <ul class="carousel__tags">
+                            <li>SQL Server</li><li>Indexing</li><li>Grafana</li>
+                        </ul>
+                    </div>
+                </article>
+
+            </div>
+            <!--  Fin: Track  -->
+
+            <!--  Controles de navegación  -->
+            <button class="carousel__btn carousel__btn--prev" id="carouselPrev" aria-label="Proyecto anterior" title="Anterior">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="carousel__btn carousel__btn--next" id="carouselNext" aria-label="Proyecto siguiente" title="Siguiente">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+            <!--  Indicadores de posición  -->
+            <div class="carousel__dots" id="carouselDots" role="tablist" aria-label="Seleccionar proyecto">
+                <button class="carousel__dot is-active" role="tab" data-index="0" aria-label="Proyecto 1" title="Migración Cloud Azure" aria-selected="true"></button>
+                <button class="carousel__dot" role="tab" data-index="1" aria-label="Proyecto 2" title="Data Warehouse Corporativo" aria-selected="false"></button>
+                <button class="carousel__dot" role="tab" data-index="2" aria-label="Proyecto 3" title="Automatización ETL" aria-selected="false"></button>
+                <button class="carousel__dot" role="tab" data-index="3" aria-label="Proyecto 4" title="Optimización SQL" aria-selected="false"></button>
+            </div>
+
+            <!--  Barra de progreso automática  -->
+            <div class="carousel__progress-wrap" aria-hidden="true">
+                <div class="carousel__progress-bar" id="carouselProgressBar"></div>
+            </div>
+
         </div>
+        <!--  Fin: Carrusel  -->
     </section>
     <!--  Fin: Proyectos  -->
 
@@ -154,7 +317,7 @@
                 <span class="section__label">Trayectoria</span>
                 <h2 class="section__title" id="about-title">Sobre Mí</h2>
                 <p class="section__description">
-                    Ingeniera de Sistemás con más de 10 años transformando la
+                    Ingeniera de Sistemas con más de 10 años transformando la
                     gestión de datos en empresas de alto impacto.
                 </p>
             </header>
@@ -162,22 +325,53 @@
             <div class="about__content about__content--responsive">
                 <div class="reveal">
                     <div class="about__photo-wrapper">
-                        <svg class="about__photo-másk" width="300" height="300" viewBox="0 0 300 300">
-                            <clipPath id="photoClip">
-                                <path id="máskPath" d="M150 10 C220 10 290 80 290 150 C290 220 220 290 150 290 C80 290 10 220 10 150 C10 80 80 10 150 10Z" fill="none" stroke="var(--color-accent)" stroke-width="2"/>
-                            </clipPath>
+                        <svg class="about__photo-mask" width="300" height="300" viewBox="0 0 300 300">
+                            <defs>
+                                <clipPath id="photoClip">
+                                    <circle cx="150" cy="150" r="138" />
+                                </clipPath>
+                            </defs>
+                            <path id="maskPath" d="M150 10 C220 10 290 80 290 150 C290 220 220 290 150 290 C80 290 10 220 10 150 C10 80 80 10 150 10Z" fill="none" stroke="var(--color-accent)" stroke-width="2"/>
                         </svg>
-                        <picture>
-                            <source srcset="assets/foto-perfil.svg" type="image/svg+xml">
-                            <img src="assets/foto-perfil.svg" alt="Fotografia profesional de Sandra Paola Granados Pachón" loading="lazy" class="about__photo-img">
+                        <picture class="about__photo-picture">
+                            <source srcset="assets/memoji-paola.webp" type="image/webp">
+                            <img src="assets/memoji-paola.png" alt="Memoji profesional de Sandra Paola Granados Pachón" loading="lazy" class="about__photo-img">
                         </picture>
                     </div>
                     <p class="about__description">
                         Profesional apasionada por la tecnología, la transformación digital
-                        y la optimización de plataformás empresariales. Especialista en
-                        ambientes criticos de datos, infraestructura cloud y soluciones
+                        y la optimización de plataformas empresariales. Especialista en
+                        ambientes críticos de datos, infraestructura cloud y soluciones
                         de Business Intelligence.
                     </p>
+
+                    <!--  Galería de certificaciones con fotos reales  -->
+                    <div class="about__certs">
+                        <h3 class="about__certs-title">Certificaciones Obtenidas</h3>
+                        <div class="about__certs-gallery">
+                            <figure class="about__cert-item reveal-scale">
+                                <picture class="about__cert-picture">
+                                    <source srcset="assets/cert-master-pm.webp" type="image/webp">
+                                    <img src="assets/cert-master-pm.jpg" alt="Sandra Paola Granados recibiendo el título de Máster en Project Management con mención en Business Analytics del IEP" loading="lazy" class="about__cert-img">
+                                </picture>
+                                <figcaption class="about__cert-caption">Máster Project Management &amp; Business Analytics — IEP Madrid, 2022</figcaption>
+                            </figure>
+                            <figure class="about__cert-item reveal-scale">
+                                <picture class="about__cert-picture">
+                                    <source srcset="assets/cert-mba-bi.webp" type="image/webp">
+                                    <img src="assets/cert-mba-bi.jpg" alt="Sandra Paola Granados recibiendo el título de MBA con énfasis en Business Intelligence y Big Data del IEP" loading="lazy" class="about__cert-img">
+                                </picture>
+                                <figcaption class="about__cert-caption">MBA Business Intelligence &amp; Big Data — IEP, 2024</figcaption>
+                            </figure>
+                            <figure class="about__cert-item reveal-scale">
+                                <picture class="about__cert-picture">
+                                    <source srcset="assets/cert-graduacion.webp" type="image/webp">
+                                    <img src="assets/cert-graduacion.jpg" alt="Sandra Paola Granados en ceremonia de graduación del IEP recibiendo reconocimiento" loading="lazy" class="about__cert-img">
+                                </picture>
+                                <figcaption class="about__cert-caption">Ceremonia de Graduación — IEP Madrid</figcaption>
+                            </figure>
+                        </div>
+                    </div>
                 </div>
 
                 <div>
@@ -187,7 +381,7 @@
                             <div class="timeline__line-progress" id="timelineProgress"></div>
                         </div>
 
-                        <article class="timeline__item reveal">
+                        <article class="timeline__item reveal--left">
                             <div class="timeline__dot is-active"></div>
                             <div class="timeline__date">2024 - Actualidad</div>
                             <h4 class="timeline__role">DBA Senior</h4>
@@ -199,7 +393,7 @@
                             </p>
                         </article>
 
-                        <article class="timeline__item reveal">
+                        <article class="timeline__item reveal--left">
                             <div class="timeline__dot"></div>
                             <div class="timeline__date">2022 - 2024</div>
                             <h4 class="timeline__role">DBA Senior</h4>
@@ -211,10 +405,10 @@
                             </p>
                         </article>
 
-                        <article class="timeline__item reveal">
+                        <article class="timeline__item reveal--left">
                             <div class="timeline__dot"></div>
                             <div class="timeline__date">2022</div>
-                            <h4 class="timeline__role">Administrador de Sistemás</h4>
+                            <h4 class="timeline__role">Administrador de Sistemas</h4>
                             <div class="timeline__company">SONDA &mdash; Proyecto Herramientas Brasil</div>
                             <p class="timeline__description">
                                 Liderazgo técnico en gestión de bases de datos MySQL, Oracle y
@@ -223,18 +417,18 @@
                             </p>
                         </article>
 
-                        <article class="timeline__item reveal">
+                        <article class="timeline__item reveal--left">
                             <div class="timeline__dot"></div>
                             <div class="timeline__date">2021 - 2022</div>
                             <h4 class="timeline__role">Especialista DBA</h4>
                             <div class="timeline__company">Infomedia Service / Telefonica</div>
                             <p class="timeline__description">
                                 Mantenimiento, tuning y seguridad en Oracle y SQL Server.
-                                Migración de bases de datos y creacion de planes de contingencia.
+                                Migración de bases de datos y creación de planes de contingencia.
                             </p>
                         </article>
 
-                        <article class="timeline__item reveal">
+                        <article class="timeline__item reveal--left">
                             <div class="timeline__dot"></div>
                             <div class="timeline__date">2014 - 2019</div>
                             <h4 class="timeline__role">Information Systems Analyst &amp; DBA</h4>
@@ -242,7 +436,7 @@
                             <p class="timeline__description">
                                 Administración integral de bases de datos SQL Server y MySQL.
                                 Gestión de reporting services, integración y analysis services.
-                                Documentación tecnica y coordinación de equipos.
+                                Documentación técnica y coordinación de equipos.
                             </p>
                         </article>
                     </div>
@@ -312,6 +506,31 @@
     </section>
     <!--  Fin: Sobre Mí  -->
 
+    <!--  Sección: Video Reel — separador visual cinematográfico entre Trayectoria y Servicios  -->
+    <section class="video-reel" id="video-reel" aria-label="Video de trayectoria profesional">
+        <div class="video-reel__wrapper">
+            <video
+                class="video-reel__video"
+                id="videoReel"
+                muted
+                loop
+                playsinline
+                preload="none">
+                <source src="assets/video-reel.webm" type="video/webm">
+                <source src="assets/video-reel.mp4" type="video/mp4">
+            </video>
+            <div class="video-reel__overlay"></div>
+            <div class="video-reel__content">
+                <p class="video-reel__quote">
+                    "Transformar datos en decisiones estratégicas<br>
+                    es el motor de cada empresa que escala."
+                </p>
+                <span class="video-reel__author">— Sandra Paola Granados Pachón</span>
+            </div>
+        </div>
+    </section>
+    <!--  Fin: Video Reel  -->
+
     <!--  Sección: Servicios  -->
     <section class="section section--alt" id="services" aria-labelledby="services-title">
         <div class="container">
@@ -325,58 +544,72 @@
             </header>
 
             <ul class="services__grid">
-                <li class="service__card reveal">
-                    <svg class="service__icon" aria-hidden="true"><use href="#icon-database"/></svg>
-                    <h3 class="service__title">Administración de Bases de Datos</h3>
-                    <p class="service__description">
-                        Gestión integral de SQL Server, PostgreSQL, MySQL, Oracle y MongoDB
-                        con alta disponibilidad, respaldos y seguridad.
-                    </p>
+                <!--  Cada service__card tiene ahora arquitectura double-bezel:
+                      el shell exterior (.service__card) y el inner core (.service__card-inner)  -->
+                <li class="service__card reveal-scale">
+                    <div class="service__card-inner">
+                        <svg class="service__icon" aria-hidden="true"><use href="#icon-database"/></svg>
+                        <h3 class="service__title">Administración de Bases de Datos</h3>
+                        <p class="service__description">
+                            Gestión integral de SQL Server, PostgreSQL, MySQL, Oracle y MongoDB
+                            con alta disponibilidad, respaldos y seguridad.
+                        </p>
+                    </div>
                 </li>
 
-                <li class="service__card reveal">
-                    <svg class="service__icon" aria-hidden="true"><use href="#icon-activity"/></svg>
-                    <h3 class="service__title">Optimización y Tuning SQL</h3>
-                    <p class="service__description">
-                        Analisis y mejora de rendimiento de consultas, indices y
-                        estructura de bases de datos para maximizar eficiencia.
-                    </p>
+                <li class="service__card reveal-scale">
+                    <div class="service__card-inner">
+                        <svg class="service__icon" aria-hidden="true"><use href="#icon-activity"/></svg>
+                        <h3 class="service__title">Optimización y Tuning SQL</h3>
+                        <p class="service__description">
+                            Análisis y mejora de rendimiento de consultas, índices y
+                            estructura de bases de datos para maximizar eficiencia.
+                        </p>
+                    </div>
                 </li>
 
-                <li class="service__card reveal">
-                    <svg class="service__icon" aria-hidden="true"><use href="#icon-cloud"/></svg>
-                    <h3 class="service__title">Consultoría Cloud</h3>
-                    <p class="service__description">
-                        Arquitectura y migración de infraestructura en Azure y AWS.
-                        Implementación de soluciones escalables y seguras.
-                    </p>
+                <li class="service__card reveal-scale">
+                    <div class="service__card-inner">
+                        <svg class="service__icon" aria-hidden="true"><use href="#icon-cloud"/></svg>
+                        <h3 class="service__title">Consultoría Cloud</h3>
+                        <p class="service__description">
+                            Arquitectura y migración de infraestructura en Azure y AWS.
+                            Implementación de soluciones escalables y seguras.
+                        </p>
+                    </div>
                 </li>
 
-                <li class="service__card reveal">
-                    <svg class="service__icon" aria-hidden="true"><use href="#icon-clipboard"/></svg>
-                    <h3 class="service__title">Implementación ETL</h3>
-                    <p class="service__description">
-                        Procesos de extracción, transformación y carga con Azure Data
-                        Factory, Databricks y SSIS para integración de datos.
-                    </p>
+                <li class="service__card reveal-scale">
+                    <div class="service__card-inner">
+                        <svg class="service__icon" aria-hidden="true"><use href="#icon-clipboard"/></svg>
+                        <h3 class="service__title">Implementación ETL</h3>
+                        <p class="service__description">
+                            Procesos de extracción, transformación y carga con Azure Data
+                            Factory, Databricks y SSIS para integración de datos.
+                        </p>
+                    </div>
                 </li>
 
-                <li class="service__card reveal">
-                    <svg class="service__icon" aria-hidden="true"><use href="#icon-chart"/></svg>
-                    <h3 class="service__title">Business Intelligence</h3>
-                    <p class="service__description">
-                        Dashboards interactivos con Power BI, reporting services y
-                        analítica de datos para toma de decisiones.
-                    </p>
+                <li class="service__card reveal-scale">
+                    <div class="service__card-inner">
+                        <svg class="service__icon" aria-hidden="true"><use href="#icon-chart"/></svg>
+                        <h3 class="service__title">Business Intelligence</h3>
+                        <p class="service__description">
+                            Dashboards interactivos con Power BI, reporting services y
+                            analítica de datos para toma de decisiones.
+                        </p>
+                    </div>
                 </li>
 
-                <li class="service__card reveal">
-                    <svg class="service__icon" aria-hidden="true"><use href="#icon-clock"/></svg>
-                    <h3 class="service__title">Automatización de Procesos</h3>
-                    <p class="service__description">
-                        Automatización de tareas de mantenimiento, despliegues y
-                        monitoreo para operaciones de datos eficientes.
-                    </p>
+                <li class="service__card reveal-scale">
+                    <div class="service__card-inner">
+                        <svg class="service__icon" aria-hidden="true"><use href="#icon-clock"/></svg>
+                        <h3 class="service__title">Automatización de Procesos</h3>
+                        <p class="service__description">
+                            Automatización de tareas de mantenimiento, despliegues y
+                            monitoreo para operaciones de datos eficientes.
+                        </p>
+                    </div>
                 </li>
             </ul>
         </div>
@@ -608,17 +841,19 @@
         </defs>
     </svg>
 
-    <script src="js/menú.js" defer></script>
+    <script src="js/menu.js" defer></script>
     <script src="js/accordion.js" defer></script>
     <script src="js/slider.js" defer></script>
-    <script src="js/projects.js" defer></script>
+    <script src="js/carousel.js" defer></script>
+    <script src="js/video-reel.js" defer></script>
     <script src="js/particles.js" defer></script>
-    <script src="js/parallax.js" defer></script>
     <script src="js/scroll-header.js" defer></script>
     <script src="js/scroll-timeline.js" defer></script>
     <script src="js/observer.js" defer></script>
     <script src="js/ux.js" defer></script>
-    <script src="js/tilt.js" defer></script>
+    <script src="js/year.js" defer></script>
     <script src="js/form.js" defer></script>
+    <script src="js/hero-typewriter.js" defer></script>
+    <script src="js/cursor.js" defer></script>
 </body>
 </html>

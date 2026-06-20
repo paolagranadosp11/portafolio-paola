@@ -1,7 +1,8 @@
 /*  ==========================================================================
     Archivo: components/services.css
-    Descripción: Grid de tarjetas de servicio con efecto glassmorphism,
-    iconos SVG y animación hover con elevación.
+    Descripción: Cards de servicio con arquitectura double-bezel (marco
+    doble anidado para sensación de profundidad física). Iconos con
+    flotación continua suave. Bordes con shimmer animado al hover.
     ========================================================================== */
 
 .services__grid {
@@ -10,48 +11,133 @@
     gap: var(--space-lg);
 }
 
+/*  Shell exterior — el "marco" que da profundidad al card.
+    Tiene un borde hairline más sutil que el inner para crear capas. */
 .service__card {
+    padding: 0.125rem;
+    border-radius: calc(var(--radius-lg) + 0.125rem);
+    background: rgba(255, 255, 255, 0.025);
+    border: 0.0625rem solid rgba(255, 255, 255, 0.04);
+    transition: border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/*  Inner core — el contenido real con su propio fondo y sombra interna
+    para simular que está "dentro" del marco exterior */
+.service__card-inner {
     padding: var(--space-xl) var(--space-lg);
     border-radius: var(--radius-lg);
-    text-align: center;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    border: 0.0625rem solid var(--color-glass-border);
     background: var(--color-glass-bg);
+    border: 0.0625rem solid var(--color-glass-border);
+    text-align: center;
+    box-shadow: inset 0 0.0625rem 0 rgba(255, 255, 255, 0.06);
+    transition: background 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    min-height: 100%;
+}
+
+/*  Shimmer de borde — línea brillante que recorre el borde al hover.
+    Se logra con un pseudo-elemento de gradiente cónico rotante. */
+.service__card::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        rgba(0, 212, 255, 0.15) 10%,
+        transparent 20%
+    );
+    opacity: 0;
+    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: spin 4s linear infinite;
+    animation-play-state: paused;
 }
 
 .service__card:hover {
-    transform: translateY(-0.5rem) scale(1.02);
-    border-color: var(--color-accent-dim);
-    box-shadow: 0 0.75rem 2.5rem rgba(0, 212, 255, 0.15),
-                0 0 1.25rem rgba(0, 212, 255, 0.1);
+    border-color: rgba(0, 212, 255, 0.18);
+    transform: translateY(-0.5rem) scale(1.01);
+    box-shadow: 0 1rem 3rem rgba(0, 212, 255, 0.12),
+                0 0 1.5rem rgba(0, 212, 255, 0.06);
+}
+
+.service__card:hover::before {
+    opacity: 1;
+    animation-play-state: running;
+}
+
+.service__card:hover .service__card-inner {
+    background: rgba(255, 255, 255, 0.045);
+    box-shadow: inset 0 0.0625rem 0 rgba(255, 255, 255, 0.1),
+                inset 0 0 1.5rem rgba(0, 212, 255, 0.04);
 }
 
 .service__card:active {
-    transform: translateY(-0.25rem) scale(0.98);
+    transform: translateY(-0.125rem) scale(0.99);
     transition-duration: 0.1s;
 }
 
+/*  Icono con flotación continua suave — el período es diferente por
+    defecto para que no parezca mecánico. */
 .service__icon {
     width: 3rem;
     height: 3rem;
     margin: 0 auto var(--space-md);
     color: var(--color-accent);
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+                color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: float 4s ease-in-out infinite;
 }
 
+.service__card:nth-child(2) .service__icon { animation-delay: -1.3s; }
+.service__card:nth-child(3) .service__icon { animation-delay: -2.6s; }
+.service__card:nth-child(4) .service__icon { animation-delay: -0.8s; }
+.service__card:nth-child(5) .service__icon { animation-delay: -2s; }
+.service__card:nth-child(6) .service__icon { animation-delay: -3.2s; }
+
 .service__card:hover .service__icon {
-    transform: scale(1.15) rotate(5deg);
+    transform: scale(1.2) rotate(8deg);
+    color: var(--color-text-primary);
+    animation-play-state: paused;
 }
 
 .service__title {
     font-size: var(--text-lg);
     margin-bottom: var(--space-sm);
+    transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service__card:hover .service__title {
+    color: var(--color-accent);
 }
 
 .service__description {
     font-size: var(--text-sm);
     color: var(--color-text-secondary);
     line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+    .services__grid { grid-template-columns: 1fr; }
+    .service__card:hover { transform: none; }
+    .service__card-inner { padding: var(--space-lg) var(--space-md); }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .service__card:hover { transform: none; box-shadow: none; border-color: rgba(255, 255, 255, 0.04); }
+    .service__card:hover .service__card-inner { background: var(--color-glass-bg); box-shadow: inset 0 0.0625rem 0 rgba(255, 255, 255, 0.06); }
+    .service__card:hover::before { opacity: 0; animation-play-state: paused; }
+    .service__icon { animation: none; }
+    .service__card:active { transform: scale(0.97); border-color: rgba(0, 212, 255, 0.18); transition-duration: 0.1s; }
+}
+
+/*  Reduced motion — sin flotación, sin shimmer, sin movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .service__icon { animation: none; }
+    .service__card::before { animation: none; display: none; }
+    .service__card:hover { transform: none; }
+    .service__card:hover .service__icon { transform: none; }
 }

@@ -1,0 +1,104 @@
+/*  ==========================================================================
+    Archivo: components/video-reel.css
+    Descripción: Separador visual cinematográfico entre secciones.
+    Muestra un video a pantalla completa con una cita inspiradora sobre
+    el fondo. El video arranca solo cuando entra en el viewport.
+    ========================================================================== */
+
+.video-reel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.video-reel__wrapper {
+    position: relative;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/*  Video de fondo del reel  */
+.video-reel__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.35) saturate(1.2);
+    z-index: 0;
+}
+
+/*  Overlay para legibilidad de la cita  */
+.video-reel__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(135deg, rgba(8, 8, 12, 0.75) 0%, rgba(0, 40, 70, 0.55) 100%);
+}
+
+/*  Contenido textual centrado sobre el video  */
+.video-reel__content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: var(--space-xl) var(--space-lg);
+    max-width: 55rem;
+}
+
+/*  Cita inspiradora — tipografía grande y elegante  */
+.video-reel__quote {
+    font-size: clamp(1.4rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--color-text-primary);
+    letter-spacing: -0.01em;
+    margin-bottom: var(--space-lg);
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*  Clase que agrega el observer cuando el reel entra en viewport  */
+.video-reel.is-visible .video-reel__quote {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.video-reel__author {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+
+.video-reel.is-visible .video-reel__author {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .video-reel__wrapper { min-height: 48vh; }
+    .video-reel__content { padding: var(--space-xl) var(--space-lg); }
+}
+
+@media (max-width: 480px) {
+    .video-reel__wrapper { min-height: 42vh; }
+    .video-reel__content { padding: var(--space-lg) var(--space-md); }
+    .video-reel__quote { font-size: clamp(0.95rem, 5vw, 1.3rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .video-reel__quote,
+    .video-reel__author {
+        transition: none;
+        opacity: 1;
+        transform: none;
+    }
+}

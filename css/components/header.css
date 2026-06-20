@@ -1,9 +1,9 @@
 /*  ==========================================================================
     Archivo: components/header.css
-    Descripción: Estilos del header fijo con navegación. El header
-    cambia de transparente a fondo sólido al hacer scroll mediante
-    la clase .header--scrolled controlada por scroll.js.
-    El menú responsive usa una variable booleana isMenuOpen en menu.js.
+    Descripción: Estilos del header fijo con glassmorphism al hacer scroll.
+    El menú hamburger hace morphing fluido a X con delays escalonados por
+    línea para mayor fluidez. El nav responsive incluye animación de entrada
+    en stagger para los enlaces.
     ========================================================================== */
 
 .header {
@@ -11,17 +11,31 @@
     top: 0;
     left: 0;
     right: 0;
-    z-index: 100;
+    z-index: 90;
     padding: var(--space-md) 0;
-    transition: background var(--transition-medium), padding var(--transition-medium);
+    transition: background var(--transition-medium),
+                padding var(--transition-medium),
+                box-shadow var(--transition-medium);
 }
 
+/*  Glassmorphism completo al hacer scroll — más sofisticado que un simple
+    fondo sólido, con brillo de borde sutil para sensación de profundidad. */
 .header--scrolled {
-    background: rgba(10, 10, 15, 0.85);
-    backdrop-filter: blur(1rem);
-    -webkit-backdrop-filter: blur(1rem);
+    background: rgba(10, 10, 15, 0.82);
+    backdrop-filter: blur(1.25rem);
+    -webkit-backdrop-filter: blur(1.25rem);
     border-bottom: 0.0625rem solid var(--color-glass-border);
+    box-shadow: 0 0.25rem 2rem rgba(0, 0, 0, 0.3),
+                0 0.0625rem 0 rgba(0, 212, 255, 0.05) inset;
     padding: var(--space-sm) 0;
+}
+
+/*  Safe-area-inset para iPhone con notch (X, 11, 12, 13, 14, 15)
+    evita que el header quede debajo de la Dynamic Island o el notch.  */
+@supports (padding-top: env(safe-area-inset-top)) {
+    .header {
+        padding-top: calc(var(--space-sm) + env(safe-area-inset-top));
+    }
 }
 
 .header__inner {
@@ -34,13 +48,27 @@
 }
 
 .header__logo {
-    font-size: var(--text-xl);
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    transition: opacity var(--transition-fast);
 }
 
-.header__logo span {
-    color: var(--color-accent);
+.header__logo:hover { opacity: 0.8; }
+.header__logo:active { opacity: 0.6; }
+
+.header__logo-img {
+    height: 2.2rem;
+    width: auto;
+    display: block;
+    border-radius: 50%;
+    border: 0.0625rem solid rgba(0, 212, 255, 0.2);
+    background: rgba(10, 10, 15, 0.4);
+    transition: transform var(--transition-fast) ease, box-shadow var(--transition-fast) ease;
+}
+
+.header__logo:hover .header__logo-img {
+    transform: scale(1.05);
+    box-shadow: 0 0 0.625rem rgba(0, 212, 255, 0.35);
 }
 
 .nav__list {
@@ -57,9 +85,7 @@
     padding: var(--space-xs) 0;
 }
 
-/*  Subrayado animado que se expande desde el centro al hacer hover.
-    Usamos pseudo-elemento en vez de border-bottom para tener control
-    total sobre la animación sin afectar el layout. */
+/*  Subrayado cian que se expande desde el centro hacia ambos lados */
 .nav__link::after {
     content: '';
     position: absolute;
@@ -72,10 +98,7 @@
                 left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.nav__link:hover {
-    color: var(--color-text-primary);
-}
-
+.nav__link:hover { color: var(--color-text-primary); }
 .nav__link:active {
     color: var(--color-accent);
     transform: scale(0.97);
@@ -86,24 +109,21 @@
     left: 0;
 }
 
-/*  Boton de hamburguesa para movil. Solo visible en pantallas
-    pequenas. Controlado por menu.js con la variable isMenuOpen. */
+/*  Toggle hamburger — solo visible en móvil (ver responsive.css) */
 .menu-toggle {
     display: none;
     width: 2rem;
     height: 2rem;
     position: relative;
-    z-index: 100;
+    z-index: 91;
+    padding: 0.25rem;
 }
 
-.menu-toggle:hover {
-    opacity: 0.8;
-}
+.menu-toggle:hover { opacity: 0.8; }
+.menu-toggle:active { opacity: 0.6; transform: scale(0.95); }
 
-.menu-toggle:active {
-    opacity: 0.6;
-}
-
+/*  Cada línea del hamburger tiene su propia posición y delay de transición
+    para que el morphing sea escalonado y fluido, no simultáneo. */
 .menu-toggle__line {
     display: block;
     width: 100%;
@@ -111,23 +131,49 @@
     background: var(--color-text-primary);
     position: absolute;
     left: 0;
-    transition: transform var(--transition-medium), opacity var(--transition-medium);
+    border-radius: 0.0625rem;
 }
 
-.menu-toggle__line--top { top: 0.375rem; }
-.menu-toggle__line--mid { top: 0.9375rem; }
-.menu-toggle__line--bot { top: 1.5rem; }
+.menu-toggle__line--top {
+    top: 0.375rem;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1) 0.05s,
+                top 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
 
-.menu-toggle.is-active .menu-toggle__line--top {
-    transform: rotate(45deg);
+.menu-toggle__line--mid {
     top: 0.9375rem;
+    transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s,
+                transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.menu-toggle__line--bot {
+    top: 1.5rem;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1) 0.05s,
+                top 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/*  Estado activo (is-active) — la línea media desaparece y las otras
+    rotan para formar una X perfecta */
+.menu-toggle.is-active .menu-toggle__line--top {
+    top: 0.9375rem;
+    transform: rotate(45deg);
+    transition: top 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+                transform 0.4s cubic-bezier(0.23, 1, 0.32, 1) 0.12s;
 }
 
 .menu-toggle.is-active .menu-toggle__line--mid {
     opacity: 0;
+    transform: scaleX(0);
 }
 
 .menu-toggle.is-active .menu-toggle__line--bot {
-    transform: rotate(-45deg);
     top: 0.9375rem;
+    transform: rotate(-45deg);
+    transition: top 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+                transform 0.4s cubic-bezier(0.23, 1, 0.32, 1) 0.12s;
+}
+
+/*  Bloquea el scroll cuando el menú móvil está abierto */
+body.menu-is-open {
+    overflow: hidden;
 }

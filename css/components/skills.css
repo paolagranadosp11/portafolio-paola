@@ -1,8 +1,8 @@
 /*  ==========================================================================
     Archivo: components/skills.css
-    Descripción: Barras de progreso animadas con gradiente que se
-    llenan al hacer scroll. También incluye estilos para el acordeón
-    de detalles de cada skill creado por accordion.js.
+    Descripción: Barras de progreso con efecto neon trail — la barra se
+    llena con una transición suave y emite un pulso de brillo al completarse.
+    También incluye estilos para el acordeón de detalles de cada skill.
     ========================================================================== */
 
 .skills__grid {
@@ -22,11 +22,11 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: var(--space-sm);
-    font-size: var(--text-sm);
-}
+    font-size: var(--text-sm);}
 
 .skill__name {
     font-weight: 500;
+    color: var(--color-text-primary);
 }
 
 .skill__percentage {
@@ -35,6 +35,8 @@
     font-size: var(--text-xs);
     margin-left: auto;
     margin-right: var(--space-sm);
+    /*  Transición suave para el cambio numérico del contador */
+    transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .skill__bar {
@@ -43,16 +45,47 @@
     border-radius: var(--radius-full);
     background: var(--color-bg-tertiary);
     overflow: hidden;
+    position: relative;
 }
 
+/*  Barra de relleno — empieza en 0 y transiciona al ancho del data-width.
+    El gradiente va de azul profundo a cian brillante para el efecto neon. */
 .skill__bar-fill {
     height: 100%;
     border-radius: var(--radius-full);
     width: 0;
-    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
-    background: linear-gradient(90deg, var(--color-accent-blue), var(--color-accent));
+    transition: width 1.4s cubic-bezier(0.23, 1, 0.32, 1);
+    background: linear-gradient(
+        90deg,
+        var(--color-accent-blue) 0%,
+        var(--color-accent) 60%,
+        rgba(180, 240, 255, 0.9) 100%
+    );
+    position: relative;
+}
+
+/*  Pulso de brillo al terminar de llenarse la barra.
+    Se activa via JS añadiendo la clase --animating. */
+.skill__bar-fill--animating {
+    animation: skillComplete 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.4s both;
+}
+
+/*  Efecto de brillo que recorre la barra de izquierda a derecha.
+    Es un pseudo-elemento con gradiente blanco translúcido. */
+.skill__bar-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-full);
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        transparent 100%
+    );
     background-size: 200% 100%;
-    animation: gradientShift 2s ease infinite;
+    animation: shimmer 2.5s linear infinite;
+    animation-delay: 1.4s;
 }
 
 .skill__toggle {
@@ -65,7 +98,9 @@
     font-size: var(--text-base);
     font-weight: 600;
     cursor: pointer;
-    transition: background var(--transition-fast), border-color var(--transition-fast);
+    transition: background var(--transition-fast),
+                border-color var(--transition-fast),
+                transform var(--transition-fast);
     flex-shrink: 0;
 }
 
@@ -76,14 +111,13 @@
 }
 
 .skill__toggle:active {
-    background: var(--color-accent-dim);
-    border-color: var(--color-accent);
     transform: scale(0.95);
+    transition-duration: 0.1s;
 }
 
 .skill__toggle-icon {
     line-height: 1;
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .skill__toggle[aria-expanded="true"] .skill__toggle-icon {
@@ -108,4 +142,21 @@
     color: var(--color-text-secondary);
     padding: var(--space-sm) 0 0;
     line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+    .skills__grid { grid-template-columns: 1fr; }
+}
+
+/*  Reduced motion — desactiva el shimmer y el pulso pero conserva el llenado */
+@media (prefers-reduced-motion: reduce) {
+    .skill__bar-fill {
+        transition: width 0.1s;
+    }
+    .skill__bar-fill::after {
+        animation: none;
+    }
+    .skill__bar-fill--animating {
+        animation: none;
+    }
 }

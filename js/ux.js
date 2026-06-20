@@ -1,8 +1,7 @@
 /*  ==========================================================================
     Archivo: ux.js
-    Descripcion: Utilidades de UX del portfolio: preloader, back-to-top
-    y actualizacion del ano actual en el footer.
-    Responsabilidades: (1) Preloader, (2) Back-to-top, (3) Año actual.
+    Descripcion: Utilidades de UX del portfolio: preloader y back-to-top.
+    Responsabilidades: (1) Preloader, (2) Back-to-top.
     --------------------------------------------------------------------------
     Orden: 1. Constantes -> 2. Funciones -> 3. Asignacion de eventos
     ========================================================================== */
@@ -11,7 +10,6 @@
     'use strict';
 
     const backToTop = document.getElementById('backToTop');
-    const currentYearEl = document.getElementById('currentYear');
 
     const backToTopHandler = () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -33,18 +31,9 @@
         }, 800);
     };
 
-    const updateCurrentYear = () => {
-        if (currentYearEl) {
-            currentYearEl.textContent = new Date().getFullYear().toString();
-        }
-    };
-
     if (backToTop) {
         backToTop.addEventListener('click', backToTopHandler);
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-        preloaderHandler();
-        updateCurrentYear();
-    });
+    document.addEventListener('DOMContentLoaded', preloaderHandler);
 })();

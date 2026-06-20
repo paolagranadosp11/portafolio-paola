@@ -26,13 +26,15 @@
 .form__input,
 .form__textarea {
     width: 100%;
-    padding: var(--space-sm) var(--space-md);
+    padding: 0.75rem var(--space-md);
     background: var(--color-glass-bg);
     border: 0.0625rem solid var(--color-glass-border);
     border-radius: var(--radius-md);
     color: var(--color-text-primary);
     font-family: var(--font-sans);
-    font-size: var(--text-base);
+    /*  font-size: 1rem previene el auto-zoom en Safari iOS (mínimo 16px)  */
+    font-size: 1rem;
+    min-height: 2.75rem;
     transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
     box-sizing: border-box;
 }
@@ -109,4 +111,10 @@
 .contact__alt-email {
     color: var(--color-accent);
     font-family: var(--font-mono);
+}
+
+@media (max-width: 480px) {
+    .form__input,
+    .form__textarea { font-size: 1rem; padding: 0.75rem var(--space-md); min-height: 2.75rem; }
+    .form__submit { min-height: 2.75rem; }
 }

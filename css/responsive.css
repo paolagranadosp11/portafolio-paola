@@ -1,14 +1,12 @@
 /*  ==========================================================================
     Archivo: responsive.css
-    Descripción: Media queries para todos los breakpoints del portfolio.
-    --------------------------------------------------------------------------
-    Breakpoints:
-    - Mobile: < 480px
-    - Tablet: 481px - 768px
-    - Desktop: 769px - 1024px
-    - Large: > 1024px
+    Descripción: Media queries globales (nav, container, section).
+    Las rules de componentes están en sus respectivos archivos CSS.
     ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   Nav — menú hamburguer en móvil/tablet
+   -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
     .nav {
         position: fixed;
@@ -25,124 +23,41 @@
         z-index: 100;
     }
 
-    .nav.is-open {
-        opacity: 1;
-        visibility: visible;
-    }
+    .nav.is-open { opacity: 1; visibility: visible; }
 
-    .nav__list {
-        flex-direction: column;
-        gap: var(--space-xl);
-        text-align: center;
-    }
+    .nav__list { flex-direction: column; gap: var(--space-xl); text-align: center; }
 
     .nav__link {
-        font-size: var(--text-xl);
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .about__content.about__content--responsive {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 480px) {
-    .container {
-        padding: 0 var(--space-md);
-    }
-
-    .header {
-        padding: var(--space-sm) 0;
-    }
-
-    .hero__title {
-        font-size: var(--text-3xl);
-    }
-
-    .hero__actions {
-        flex-direction: column;
+        font-size: 1.5rem;
+        padding: var(--space-sm) var(--space-md);
+        display: flex;
         align-items: center;
-    }
-
-    .btn {
-        width: 100%;
-        max-width: 280px;
         justify-content: center;
+        min-height: 2.75rem;
     }
 
-    .about__photo-wrapper {
-        width: 200px;
-        height: 200px;
-    }
-
-    .skills__grid {
-        grid-template-columns: 1fr;
-    }
-
-    .services__grid {
-        grid-template-columns: 1fr;
-    }
-
-    .projects__grid {
-        min-height: 360px;
-    }
-
-    .projects__card {
-        width: 260px;
-        min-height: 350px;
-    }
-
-    .testimonials__container {
-        min-height: 380px;
-    }
-
-    .testimonials__slide {
-        padding: var(--space-lg);
-    }
-
-    .footer__inner {
-        grid-template-columns: 1fr;
-        gap: var(--space-lg);
-    }
-
-    .footer__bottom {
-        flex-direction: column;
-        gap: var(--space-md);
-        text-align: center;
-    }
-
-    .section {
-        padding: var(--space-xl) 0;
-    }
-
-    .footer__social {
-        justify-content: center;
-    }
+    .menu-toggle { display: block; min-width: 2.75rem; min-height: 2.75rem; }
 }
 
-@media (min-width: 481px) and (max-width: 768px) {
-    .about__photo-wrapper {
-        width: 250px;
-        height: 250px;
-    }
-
-    .skills__grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .footer__inner {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .projects__card {
-        width: 280px;
-        min-height: 380px;
-    }
+/* --------------------------------------------------------------------------
+   Container y secciones — padding reducido en móvil
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+    .container { padding: 0 var(--space-md); }
+    .header { padding: var(--space-xs) 0; }
+    .header__inner { padding: 0 var(--space-md); }
+    .header__logo-img { height: 1.9rem; }
+    .section { padding: var(--space-lg) 0; }
+    .section__description { font-size: var(--text-base); }
 }
 
+@media (max-width: 375px) {
+    .section { padding: var(--space-md) 0; }
+}
+
+/* --------------------------------------------------------------------------
+   Nav — desktop
+   -------------------------------------------------------------------------- */
 @media (min-width: 769px) and (max-width: 1024px) {
     .nav {
         position: static;
@@ -154,27 +69,9 @@
         display: block;
     }
 
-    .nav__list {
-        flex-direction: row;
-        gap: var(--space-md);
-    }
-
-    .nav__link {
-        font-size: var(--text-sm);
-    }
-
-    .menu-toggle {
-        display: none;
-    }
-
-    .about__content.about__content--responsive {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .projects__card {
-        width: 300px;
-        min-height: 400px;
-    }
+    .nav__list { flex-direction: row; gap: var(--space-md); }
+    .nav__link { font-size: var(--text-sm); padding: var(--space-xs) 0; }
+    .menu-toggle { display: none; }
 }
 
 @media (min-width: 1025px) {
@@ -188,16 +85,17 @@
         display: block;
     }
 
-    .nav__list {
-        flex-direction: row;
-        gap: var(--space-lg);
-    }
+    .nav__list { flex-direction: row; gap: var(--space-lg); }
+    .nav__link { font-size: var(--text-sm); padding: var(--space-xs) 0; }
+    .menu-toggle { display: none; }
+}
 
-    .nav__link {
-        font-size: var(--text-sm);
-    }
-
-    .menu-toggle {
-        display: none;
-    }
+/* --------------------------------------------------------------------------
+   Touch devices — deshabilita hover, activa :active
+   -------------------------------------------------------------------------- */
+@media (hover: none) and (pointer: coarse) {
+    .about__cert-item:hover { transform: none; }
+    .footer__social-link:hover { transform: none; }
+    .footer__back-to-top:hover { transform: none; }
+    .hero__memoji-wrap:hover .hero__memoji { transform: none; }
 }

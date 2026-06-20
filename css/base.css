@@ -11,67 +11,8 @@
 
 /*  --------------------------------------------------------------------------
     Sección: Custom Properties
-    Descripción: Sistema completo de tokens de diseño. Todos los colores,
-    espaciados, tipografía y transiciones se centralizan aquí para mantener
-    consistencia en todo el proyecto.
+    Descripción: Movido a css/variables.css para respetar el límite de 300 líneas.
     -------------------------------------------------------------------------- */
-
-:root {
-    --color-bg-primary: #0a0a0f;
-    --color-bg-secondary: #12121a;
-    --color-bg-tertiary: #1a1a2e;
-    --color-accent: #00d4ff;
-    --color-accent-dim: #0099bb;
-    --color-accent-blue: #1a4b8c;
-    --color-text-primary: #f0f4f8;
-    --color-text-secondary: #8899aa;
-    --color-text-muted: #7888a0;
-    --color-success: #00ff88;
-    --color-error: #ff3355;
-    --color-glass-bg: rgba(255, 255, 255, 0.03);
-    --color-glass-border: rgba(255, 255, 255, 0.06);
-    --color-glass-hover: rgba(255, 255, 255, 0.08);
-
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-
-    --text-xs: 0.75rem;
-    --text-sm: 0.875rem;
-    --text-base: 1rem;
-    --text-lg: 1.125rem;
-    --text-xl: 1.25rem;
-    --text-2xl: 1.5rem;
-    --text-3xl: 2rem;
-    --text-4xl: 2.5rem;
-    --text-5xl: 3.25rem;
-    --text-6xl: 4rem;
-
-    --space-xs: 0.25rem;
-    --space-sm: 0.5rem;
-    --space-md: 1rem;
-    --space-lg: 2rem;
-    --space-xl: 4rem;
-    --space-2xl: 8rem;
-    --space-3xl: 12rem;
-
-    --max-width: 75rem;
-    --max-width-narrow: 56.25rem;
-    --radius-sm: 0.375rem;
-    --radius-md: 0.75rem;
-    --radius-lg: 1.25rem;
-    --radius-xl: 2rem;
-    --radius-full: 9999px; /* Se conserva en px porque 624.9375rem es ilegible; solo aplica border-radius */
-
-    --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-medium: 400ms cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-slow: 800ms cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-spring: 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
-
-    --shadow-sm: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 0.5rem 2rem rgba(0, 0, 0, 0.5);
-    --shadow-glow: 0 0 1.25rem rgba(0, 212, 255, 0.15);
-}
 
 /*  --------------------------------------------------------------------------
     Sección: Reset adaptado
@@ -83,6 +24,8 @@
 html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /*  Evita rebote/pull-to-refresh accidental en iOS y Android  */
+    overscroll-behavior-y: none;
 }
 
 body {
@@ -236,12 +179,12 @@ code, pre {
     -webkit-text-fill-color: transparent;
 }
 
-/*  Animaciones de revelado al hacer scroll con transiciones suaves */
+/*  Revelar desde abajo — el más común, para bloques de contenido */
 .reveal {
     opacity: 0;
-    transform: translateY(2.5rem);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(2rem);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.is-visible {
@@ -249,11 +192,12 @@ code, pre {
     transform: translateY(0);
 }
 
+/*  Revelar con escala — para cards y elementos que "emergen" */
 .reveal-scale {
     opacity: 0;
-    transform: scale(0.92);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: scale(0.93);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-scale.is-visible {
@@ -261,17 +205,59 @@ code, pre {
     transform: scale(1);
 }
 
-/*  Animaciones escalonadas para listas de items */
-.timeline__item.reveal.is-visible {
-    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+/*  Revelar desde la izquierda — para items de timeline y listas */
+.reveal--left {
+    opacity: 0;
+    transform: translateX(-2rem);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.skill__item.reveal.is-visible {
-    animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.reveal--left.is-visible {
+    opacity: 1;
+    transform: translateX(0);
 }
 
-.service__card.reveal.is-visible {
-    animation: fadeInScale 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+/*  Revelar desde la derecha — para contenido alterno */
+.reveal--right {
+    opacity: 0;
+    transform: translateX(2rem);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal--right.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/*  Revelar con desenfoque — para subtítulos y texto de apoyo */
+.reveal--blur {
+    opacity: 0;
+    filter: blur(0.375rem);
+    transform: translateY(1rem);
+    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal--blur.is-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+/*  Reduced motion — elimina movimiento en todos los reveal */
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal-scale,
+    .reveal--left,
+    .reveal--right,
+    .reveal--blur {
+        transition: opacity 0.3s ease;
+        transform: none;
+        filter: none;
+    }
 }
 
 .hero + .section {
@@ -297,4 +283,13 @@ code, pre {
     max-width: 37.5rem;
     margin: var(--space-md) auto 0;
     font-size: var(--text-lg);
+}
+
+/*  Reduce el espacio entre secciones en pantallas pequeñas  */
+@media (max-width: 480px) {
+    :root {
+        --space-xl:  2.5rem;
+        --space-2xl: 4rem;
+        --space-3xl: 6rem;
+    }
 }

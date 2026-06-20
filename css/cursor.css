@@ -1,0 +1,97 @@
+/*  ==========================================================================
+    Archivo: cursor.css
+    Descripción: Cursor personalizado premium solo para dispositivos de
+    escritorio con puntero fino. Se desactiva automáticamente en móvil
+    y respeta prefers-reduced-motion.
+
+    Orden: 1. Cursor base -> 2. Estados del cursor -> 3. Media queries
+    ========================================================================== */
+
+/*  El cursor personalizado solo aplica en dispositivos con puntero fino.
+    En táctil/móvil, este archivo no afecta nada. */
+@media (hover: hover) and (pointer: fine) {
+
+    /*  Oculta el cursor nativo en todo el documento para mostrar el custom */
+    html.has-custom-cursor,
+    html.has-custom-cursor a,
+    html.has-custom-cursor button,
+    html.has-custom-cursor input,
+    html.has-custom-cursor textarea {
+        cursor: none;
+    }
+
+    /*  Cursor exterior — el anillo que sigue al mouse con retraso (lerp).
+        Posicionado con translate para evitar layout reflow. */
+    .cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 99;
+        pointer-events: none;
+        will-change: transform;
+    }
+
+    /*  Anillo exterior — grande, semitransparente, sigue con retraso */
+    .cursor__ring {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        border: 0.0625rem solid rgba(0, 212, 255, 0.5);
+        transform: translate(-50%, -50%);
+        transition: width 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+                    height 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+                    border-color 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+                    background 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+                    opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    /*  Punto central — pequeño, más reactivo, sigue al mouse directo */
+    .cursor__dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 99;
+        pointer-events: none;
+        width: 0.375rem;
+        height: 0.375rem;
+        border-radius: 50%;
+        background: var(--color-accent);
+        transform: translate(-50%, -50%);
+        will-change: transform;
+    }
+
+    /*  Estado expandido — al pasar sobre elementos interactivos.
+        El anillo se hace más grande y semisólido. */
+    .cursor--expanded .cursor__ring {
+        width: 3.5rem;
+        height: 3.5rem;
+        background: rgba(0, 212, 255, 0.08);
+        border-color: rgba(0, 212, 255, 0.8);
+    }
+
+    /*  Estado texto — al pasar sobre párrafos y áreas de texto */
+    .cursor--text .cursor__ring {
+        width: 4rem;
+        height: 4rem;
+        border-color: rgba(0, 212, 255, 0.3);
+        background: rgba(0, 212, 255, 0.03);
+    }
+
+    /*  Estado oculto — cuando el mouse sale del viewport */
+    .cursor--hidden .cursor__ring {
+        opacity: 0;
+    }
+
+    .cursor--hidden .cursor__dot {
+        opacity: 0;
+    }
+
+}
+
+/*  Cuando el usuario prefiere movimiento reducido, se elimina el
+    seguimiento animado del cursor pero se conserva el estilo. */
+@media (prefers-reduced-motion: reduce) {
+    .cursor__ring {
+        transition: none;
+    }
+}
