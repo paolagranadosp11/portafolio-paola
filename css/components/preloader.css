@@ -52,7 +52,7 @@
     transition: width 0.3s ease;
 }
 
-.scroll-progress {
+.scroll__progress {
     position: fixed;
     top: 0;
     left: 0;

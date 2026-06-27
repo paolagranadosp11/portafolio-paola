@@ -11,7 +11,7 @@
 ## Descripcion
 
 Portfolio profesional de Sandra Paola Granados Pachon, disenado para destacar
-mas de 10 años de experiencia en administracion de bases de datos y cloud computing.
+mas de 10 anios de experiencia en administracion de bases de datos y cloud computing.
 Desarrollado con HTML5, CSS3 y JavaScript vanilla, siguiendo las especificaciones
 tecnicas del proyecto academico con estandares de produccion profesional.
 
@@ -19,10 +19,10 @@ tecnicas del proyecto academico con estandares de produccion profesional.
 
 - **7 secciones obligatorias:** Hero, Proyectos, Sobre Mi, Servicios, Testimonios, Contacto, Footer
 - **Diseno responsive:** Adaptado para movil, tablet y escritorio
-- **Animaciones fluidas:** Particles.js, parallax, tilt 3D, preloader
-- **Carrusel CoverFlow 3D:** Proyectos con efecto de profundidad
-- **Slider de testimonios:** Autoplay con pausa al hover
-- **Acordeon de habilidades:** Panel expandible con descripciones
+- **Animaciones fluidas:** Particles.js canvas, preloader, cursor personalizado
+- **Carrusel de proyectos:** Videos con reproduccion automatica y pausa al hover
+- **Slider de testimonios:** Autoplay con pausa al hover y barra de progreso
+- **Acordeon de habilidades:** Panel expandible con barras de progreso animadas
 - **Formulario de contacto:** Validacion en tiempo real + envio a Formspree
 - **Optimizacion Lighthouse:** Cache, compresion, lazy loading, semantica HTML
 
@@ -34,26 +34,31 @@ tecnicas del proyecto academico con estandares de produccion profesional.
 | CSS3 | BEM, Custom Properties, Grid, Flexbox, animations |
 | JavaScript Vanilla | IIFE, IntersectionObserver, requestAnimationFrame |
 | Google Fonts | Inter + JetBrains Mono |
+| Phosphor Icons | Iconografia duotone |
 
 ## Estructura del Proyecto
 
 ```
 portafolio-paola/
-├── index.html              # Archivo principal
+├── index.html              # Archivo principal (7 secciones)
 ├── .htaccess               # Cache, compresion y seguridad
+├── .gitignore              # Allowlist de archivos permitidos
 ├── css/
-│   ├── base.css            # Custom Properties, reset, tipografia
+│   ├── variables.css       # Custom Properties y design tokens
+│   ├── base.css            # Reset, tipografia, utilidades
 │   ├── animations.css      # Keyframes reutilizables
-│   ├── responsive.css      # Media queries
+│   ├── cursor.css          # Cursor personalizado
+│   ├── responsive.css      # Media queries globales
 │   └── components/
 │       ├── header.css      # Navegacion fija
 │       ├── hero.css        # Seccion principal + particles
-│       ├── projects.css    # Grid CoverFlow 3D
+│       ├── carousel.css    # Carrusel de proyectos
+│       ├── video-reel.css  # Seccion video reel
 │       ├── about.css       # Sobre mi + foto
 │       ├── timeline.css    # Linea de tiempo laboral
 │       ├── services.css    # Tarjetas de servicios
 │       ├── skills.css      # Barras de progreso
-│       ├── testimonials.css # Carrusel 3D
+│       ├── testimonials.css # Carrusel de testimonios
 │       ├── contact.css     # Formulario
 │       ├── footer.css      # Pie de pagina
 │       └── preloader.css   # Pantalla de carga
@@ -61,18 +66,24 @@ portafolio-paola/
 │   ├── menu.js             # Menu responsive
 │   ├── accordion.js        # Acordeon de habilidades
 │   ├── slider.js           # Carrusel de testimonios
-│   ├── projects.js         # Generacion de cards CoverFlow
+│   ├── carousel.js         # Carrusel de proyectos
 │   ├── particles.js        # Sistema de particulas canvas
-│   ├── parallax.js         # Efecto parallax hero
+│   ├── hero-typewriter.js  # Efecto typewriter hero
 │   ├── scroll-header.js    # Header opaco + barra progreso
 │   ├── scroll-timeline.js  # Progreso linea de tiempo
 │   ├── observer.js         # IntersectionObserver reveals
+│   ├── cursor.js           # Cursor personalizado
+│   ├── video-reel.js       # Control video reel
 │   ├── ux.js               # Preloader + back-to-top
-│   ├── tilt.js             # Efecto 3D tilt en cards
+│   ├── year.js             # Actualizador de anio
 │   └── form.js             # Validacion formulario
-├── assets/                 # Imagenes SVG optimizadas
-├── originales/             # Archivos fuente de demostracion
-└── AGENTS.md               # Especificaciones tecnicas
+├── assets/                 # Imagenes, videos y iconos optimizados
+│   ├── *.webm + *.mp4      # Videos duales (6 pares)
+│   ├── *.webp + *.jpg      # Imagenes con fallback
+│   ├── memoji.gif          # Memoji animado
+│   ├── favicon.svg         # Favicon SVG
+│   └── og-image.jpg        # imagen para redes sociales
+└── originales/             # Archivos fuente de demostracion
 ```
 
 ## Modulos Interactivos
@@ -81,20 +92,23 @@ portafolio-paola/
 |--------|---------|-------------|
 | **Menu Responsive** | `menu.js` | Variable booleana `isMenuOpen`, animacion CSS |
 | **Slider/Testimonios** | `slider.js` | `setInterval` autoplay, pausa hover, barra progreso |
-| **CoverFlow 3D** | `projects.js` + `tilt.js` | Grid con perspective, tilt interactivo con mouse |
-| **Parallax** | `parallax.js` | `requestAnimationFrame` throttle, `translateY` |
+| **Carrusel Proyectos** | `carousel.js` | Videos duales, autoplay, pausa hover, touch swipe |
+| **Particles** | `particles.js` | Canvas 2D, aurora, conexiones, pausa con IntersectionObserver |
+| **Typewriter** | `hero-typewriter.js` | Efecto maquina de escribir con IntersectionObserver |
 | **Acordeon** | `accordion.js` | Panel expandible, variable `hasAccordionOpen` |
-| **Particles** | `particles.js` | Canvas 2D, conexiones, pausa con IntersectionObserver |
-| **Reveal Scroll** | `observer.js` | IntersectionObserver, contadores animados |
+| **Reveal Scroll** | `observer.js` | IntersectionObserver, contadores animados, stagger |
+| **Cursor** | `cursor.js` | Cursor personalizado con anillo y punto |
 
 ## Optimizacion
 
-- **Cache:** `.htaccess` configura expiracion de 1 ano para assets estaticos
-- **Compresion:** Brotli/Gzip para HTML, CSS, JS, SVG
+- **Cache:** `.htaccess` configura expiracion de 1 ano para assets estaticos y videos
+- **Compresion:** Gzip para HTML, CSS, JS, SVG
 - **Lazy Loading:** `loading="lazy"` en imagenes no criticas
-- **`defer` en scripts:** Carga sin bloqueo del DOM
-- **SVG inline:** Sistema de `<symbol>` para iconos
+- **`defer` en scripts:** Carga sin bloqueo del DOM (14 scripts)
+- **SVG inline:** Sistema de `<symbol>` Phosphor Icons
 - **`requestAnimationFrame`:** Animaciones optimizadas a 60fps
+- **rAF throttling:** Eventos scroll throttled para rendimiento
+- **Videos duales:** Formatos `.webm` + `.mp4` para compatibilidad total
 
 ## Instalacion
 

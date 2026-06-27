@@ -116,9 +116,9 @@
         stopProgress();
     };
 
-    container.addEventListener('mouseenter', () => { isPaused = true; });
+    const mouseEnterHandler = () => { isPaused = true; };
 
-    container.addEventListener('mouseleave', () => {
+    const mouseLeaveHandler = () => {
         isPaused = false;
         if (intervalId === null) {
             intervalId = setInterval(() => {
@@ -126,14 +126,20 @@
             }, intervalDuration);
         }
         startProgress();
-    });
+    };
+
+    const dotClickHandler = (index) => () => {
+        stopAutoplay();
+        goToSlide(index);
+        startAutoplay();
+    };
+
+    container.addEventListener('mouseenter', mouseEnterHandler);
+
+    container.addEventListener('mouseleave', mouseLeaveHandler);
 
     dots.forEach((dot, index) => {
-        dot.addEventListener('click', () => {
-            stopAutoplay();
-            goToSlide(index);
-            startAutoplay();
-        });
+        dot.addEventListener('click', dotClickHandler(index));
     });
 
     updateSlides();

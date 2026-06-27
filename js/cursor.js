@@ -13,8 +13,8 @@
 
     /*  Solo inicializar en dispositivos con puntero fino.
         En móvil/táctil este IIFE termina sin ejecutar nada. */
-    const hasFinePinter = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (!hasFinePinter) return;
+    const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!hasFinePointer) return;
 
     /*  Verificar preferencia de movimiento reducido antes de animar */
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,16 +25,16 @@
 
     document.documentElement.classList.add('has-custom-cursor');
 
-    /*  Posición objetivo (donde está el mouse realmente) */
+    /*  Factor de suavizado — 0.12 da un lag agradable sin ser lento  */
+    const lerpFactor = 0.12;
+
+    /*  Posición objetivo (donde está el mouse realmente)  */
     let targetX = 0;
     let targetY = 0;
 
-    /*  Posición actual del anillo (sigue con lerp) */
+    /*  Posición actual del anillo (sigue con lerp)  */
     let ringX = 0;
     let ringY = 0;
-
-    /*  Factor de suavizado — 0.12 da un lag agradable sin ser lento */
-    const lerpFactor = 0.12;
 
     let rafId = null;
     let isHidden = false;
@@ -99,6 +99,17 @@
             el.addEventListener('mouseleave', mouseLeaveInteractiveHandler);
         });
     };
+
+    const touchStartHandler = () => {
+        document.documentElement.classList.add('is-touching');
+        cursor.classList.add('cursor--hidden');
+        cursorDot.classList.add('cursor--hidden');
+        /*  Remover eventos para liberar recursos  */
+        document.removeEventListener('mousemove', mouseMoveHandler);
+        window.removeEventListener('touchstart', touchStartHandler);
+    };
+
+    window.addEventListener('touchstart', touchStartHandler, { passive: true, once: true });
 
     document.addEventListener('mousemove', mouseMoveHandler);
     document.documentElement.addEventListener('mouseleave', mouseLeaveDocHandler);

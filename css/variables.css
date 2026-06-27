@@ -20,6 +20,12 @@
     --color-glass-bg: rgba(255, 255, 255, 0.03);
     --color-glass-border: rgba(255, 255, 255, 0.06);
     --color-glass-hover: rgba(255, 255, 255, 0.08);
+    --color-accent-08: rgba(0, 212, 255, 0.08);
+    --color-accent-15: rgba(0, 212, 255, 0.15);
+    --color-accent-20: rgba(0, 212, 255, 0.2);
+    --color-accent-25: rgba(0, 212, 255, 0.25);
+    --color-accent-35: rgba(0, 212, 255, 0.35);
+    --color-accent-60: rgba(0, 212, 255, 0.6);
 
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
@@ -33,7 +39,6 @@
     --text-3xl: 2rem;
     --text-4xl: 2.5rem;
     --text-5xl: 3.25rem;
-    --text-6xl: 4rem;
 
     --space-xs: 0.25rem;
     --space-sm: 0.5rem;
@@ -49,15 +54,12 @@
     --radius-md: 0.75rem;
     --radius-lg: 1.25rem;
     --radius-xl: 2rem;
+    /* Excepción: valor circular puro, no convertible a rem */
     --radius-full: 9999px;
 
     --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
     --transition-medium: 400ms cubic-bezier(0.4, 0, 0.2, 1);
     --transition-slow: 800ms cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-spring: 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
 
-    --shadow-sm: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 0.5rem 2rem rgba(0, 0, 0, 0.5);
     --shadow-glow: 0 0 1.25rem rgba(0, 212, 255, 0.15);
 }

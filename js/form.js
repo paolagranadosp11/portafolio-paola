@@ -99,19 +99,19 @@
             .finally(resetSubmitButton);
     };
 
-    const onBlurValidate = (validateFn) => () => validateFn();
+    const onBlurValidateHandler = (validateFn) => () => validateFn();
 
-    const onInputRevalidate = (input, validateFn) => () => {
+    const onInputRevalidateHandler = (input, validateFn) => () => {
         if (input.classList.contains('is-invalid')) validateFn();
     };
 
-    nameInput.addEventListener('blur', onBlurValidate(validateName));
-    emailInput.addEventListener('blur', onBlurValidate(validateEmail));
-    messageInput.addEventListener('blur', onBlurValidate(validateMessage));
+    nameInput.addEventListener('blur', onBlurValidateHandler(validateName));
+    emailInput.addEventListener('blur', onBlurValidateHandler(validateEmail));
+    messageInput.addEventListener('blur', onBlurValidateHandler(validateMessage));
 
-    nameInput.addEventListener('input', onInputRevalidate(nameInput, validateName));
-    emailInput.addEventListener('input', onInputRevalidate(emailInput, validateEmail));
-    messageInput.addEventListener('input', onInputRevalidate(messageInput, validateMessage));
+    nameInput.addEventListener('input', onInputRevalidateHandler(nameInput, validateName));
+    emailInput.addEventListener('input', onInputRevalidateHandler(emailInput, validateEmail));
+    messageInput.addEventListener('input', onInputRevalidateHandler(messageInput, validateMessage));
 
     form.addEventListener('submit', submitHandler);
 })();

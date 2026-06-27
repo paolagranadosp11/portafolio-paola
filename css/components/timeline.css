@@ -6,16 +6,17 @@
     ========================================================================== */
 
 .timeline {
+    --timeline-left: 3.5rem;
     position: relative;
     max-width: 43.75rem;
     margin: 0 auto;
-    padding-left: var(--space-xl);
+    padding-left: var(--timeline-left);
 }
 
 /*  Pista base de la línea vertical — color sutil de fondo */
 .timeline__line {
     position: absolute;
-    left: 0.9375rem;
+    left: calc(var(--timeline-left) / 2 - 0.0625rem);
     top: 0;
     bottom: 0;
     width: 0.125rem;
@@ -50,10 +51,14 @@
     transform: translateX(0.375rem);
 }
 
+.timeline__item:active {
+    transform: translateX(0.125rem);
+}
+
 /*  Dot indicador de cada posición en la línea de tiempo */
 .timeline__dot {
     position: absolute;
-    left: calc(-1 * var(--space-xl) + 0.4375rem);
+    left: calc(-1 * var(--timeline-left) / 2 - 0.5625rem);
     top: 0.25rem;
     width: 1.125rem;
     height: 1.125rem;
@@ -70,13 +75,13 @@
 .timeline__dot.is-active {
     background: var(--color-accent);
     transform: scale(1.25);
-    box-shadow: 0 0 1rem rgba(0, 212, 255, 0.35);
+    box-shadow: 0 0 1rem var(--color-accent-35);
     animation: dotPulse 2.5s ease-out infinite;
 }
 
 .timeline__item:hover .timeline__dot {
     transform: scale(1.15);
-    box-shadow: 0 0 0.75rem rgba(0, 212, 255, 0.25);
+    box-shadow: 0 0 0.75rem var(--color-accent-25);
 }
 
 .timeline__date {
@@ -108,6 +113,12 @@
     font-size: var(--text-sm);
     color: var(--color-text-secondary);
     line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+    .timeline {
+        --timeline-left: 2.25rem;
+    }
 }
 
 /*  Reduced motion — sin pulso en los dots, sin transición del rol */

@@ -39,3 +39,7 @@ LISTA_ARCHIVOS_REQUERIDOS.txt
 
 # --- ignorar guia de assets ---
 guia-assets.md
+
+# --- ignorar entregas academicas ---
+entrega_*.md
+entrega_*.zip

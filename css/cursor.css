@@ -36,7 +36,7 @@
         width: 2.5rem;
         height: 2.5rem;
         border-radius: 50%;
-        border: 0.0625rem solid rgba(0, 212, 255, 0.5);
+        border: 0.0625rem solid var(--color-accent-60);
         transform: translate(-50%, -50%);
         transition: width 0.3s cubic-bezier(0.23, 1, 0.32, 1),
                     height 0.3s cubic-bezier(0.23, 1, 0.32, 1),
@@ -65,16 +65,16 @@
     .cursor--expanded .cursor__ring {
         width: 3.5rem;
         height: 3.5rem;
-        background: rgba(0, 212, 255, 0.08);
-        border-color: rgba(0, 212, 255, 0.8);
+        background: var(--color-accent-08);
+        border-color: var(--color-accent-60);
     }
 
     /*  Estado texto — al pasar sobre párrafos y áreas de texto */
     .cursor--text .cursor__ring {
         width: 4rem;
         height: 4rem;
-        border-color: rgba(0, 212, 255, 0.3);
-        background: rgba(0, 212, 255, 0.03);
+        border-color: var(--color-accent-35);
+        background: var(--color-glass-bg);
     }
 
     /*  Estado oculto — cuando el mouse sale del viewport */
@@ -94,4 +94,11 @@
     .cursor__ring {
         transition: none;
     }
+}
+
+/* Ocultar el cursor si se detecta interacción táctil.
+   La especificidad de html.is-touching supera la del media query. */
+html.is-touching .cursor,
+html.is-touching .cursor__dot {
+    display: none;
 }

@@ -62,39 +62,33 @@
         particles = Array.from({ length: particleCount }, createParticle);
     };
 
-    /*  Dibuja el degradado de aurora ambiental en el fondo del canvas.
-        Usa dos orbes de color que orbitan lentamente. */
+    /*  Glow sutil que crea profundidad sin competir con el video  */
+    const drawOrb = (x, y, r, color1, color2) => {
+        const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
+        grad.addColorStop(0, color1);
+        grad.addColorStop(1, color2);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, heroCanvas.width, heroCanvas.height);
+    };
+
+    /*  Fondo animado para que el canvas no se sienta estático  */
     const drawAurora = () => {
         const cx = heroCanvas.width;
         const cy = heroCanvas.height;
 
         const x1 = cx * 0.3 + Math.cos(auroraAngle) * cx * 0.2;
         const y1 = cy * 0.4 + Math.sin(auroraAngle * 0.7) * cy * 0.15;
-        const r1 = Math.min(cx, cy) * 0.55;
-
-        const grad1 = ctx.createRadialGradient(x1, y1, 0, x1, y1, r1);
-        grad1.addColorStop(0, 'rgba(0, 80, 120, 0.1)');
-        grad1.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = grad1;
-        ctx.fillRect(0, 0, cx, cy);
+        drawOrb(x1, y1, Math.min(cx, cy) * 0.55, 'rgba(0, 80, 120, 0.1)', 'rgba(0, 0, 0, 0)');
 
         const x2 = cx * 0.7 + Math.cos(auroraAngle * 0.6 + 2) * cx * 0.18;
         const y2 = cy * 0.6 + Math.sin(auroraAngle * 0.9) * cy * 0.12;
-        const r2 = Math.min(cx, cy) * 0.45;
-
-        const grad2 = ctx.createRadialGradient(x2, y2, 0, x2, y2, r2);
-        grad2.addColorStop(0, 'rgba(26, 75, 140, 0.07)');
-        grad2.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = grad2;
-        ctx.fillRect(0, 0, cx, cy);
+        drawOrb(x2, y2, Math.min(cx, cy) * 0.45, 'rgba(26, 75, 140, 0.07)', 'rgba(0, 0, 0, 0)');
 
         auroraAngle += auroraSpeed;
     };
 
-    /*  Actualiza la posición de una partícula con rebote en los bordes
-        y atracción suave hacia el cursor del mouse. */
-    const updateParticle = (p) => {
-        /* Atracción magnética hacia el cursor del mouse */
+    /*  Efecto magnético que guía la atención del usuario hacia el cursor  */
+    const applyMouseAttraction = (p) => {
         const dxm = mouseX - p.x;
         const dym = mouseY - p.y;
         const distM = Math.sqrt(dxm * dxm + dym * dym);
@@ -104,8 +98,10 @@
             p.vx += (dxm / distM) * strength;
             p.vy += (dym / distM) * strength;
         }
+    };
 
-        /* Limitar velocidad máxima para evitar disparos  */
+    /*  Sin este límite, las partículas se disparan y saturan el canvas  */
+    const clampToBounds = (p) => {
         const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
         if (speed > 2.5) {
             p.vx = (p.vx / speed) * 2.5;
@@ -116,11 +112,9 @@
         p.y += p.vy;
         p.breathOffset += p.breathSpeed;
 
-        /* Fricción ligera para que las partículas no se disparen  */
         p.vx *= 0.98;
         p.vy *= 0.98;
 
-        /* Rebote en los bordes del canvas  */
         if (p.x < 0 || p.x > heroCanvas.width)  p.vx *= -1;
         if (p.y < 0 || p.y > heroCanvas.height) p.vy *= -1;
 
@@ -128,7 +122,13 @@
         p.y = Math.max(0, Math.min(heroCanvas.height, p.y));
     };
 
-    /*  Dibuja una partícula con su opacidad de "respiración" aplicada  */
+    /*  Agrupa las sub-funciones para mantener el bucle de animación limpio  */
+    const updateParticle = (p) => {
+        applyMouseAttraction(p);
+        clampToBounds(p);
+    };
+
+    /*  La respiración crea un pulso orgánico que evita que el canvas parezca estático  */
     const drawParticle = (p) => {
         const breath  = Math.sin(p.breathOffset) * 0.25;
         const opacity = Math.max(0.05, p.baseOpacity + breath);
@@ -147,7 +147,7 @@
         ctx.fill();
     };
 
-    /*  Dibuja las líneas de conexión entre partículas cercanas  */
+    /*  Solo cercanas para simular red neuronal sin sobrecargar el canvas  */
     const drawConnections = (p, i) => {
         for (let j = i + 1; j < particles.length; j++) {
             const p2   = particles[j];
@@ -167,7 +167,7 @@
         }
     };
 
-    /*  Dibuja la conexión entre la partícula y el cursor con pulso de brillo  */
+    /*  Feedback visual que confirma la interacción del usuario  */
     const drawMouseConnection = (p) => {
         const dxm   = p.x - mouseX;
         const dym   = p.y - mouseY;

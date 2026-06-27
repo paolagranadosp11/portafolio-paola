@@ -15,6 +15,11 @@
         '.reveal, .reveal-scale, .reveal--left, .reveal--right, .reveal--blur'
     );
 
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+    };
+
     /*  Aplica el delay de escalonado al elemento antes de activarlo.
         El delay se lee del atributo data-delay (en ms) si está presente. */
     const applyDelay = (el) => {
@@ -80,11 +85,6 @@
         });
     };
 
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -40px 0px'
-    };
-
     const observer = new IntersectionObserver(intersectionHandler, observerOptions);
 
     revealElements.forEach((el) => observer.observe(el));
@@ -110,7 +110,7 @@
 
     /*  Fallback: revela elementos que ya están en el viewport al cargar,
         común en acceso directo por URL con hash o al abrir localmente. */
-    const fallbackReveal = () => {
+    const fallbackRevealHandler = () => {
         revealElements.forEach((el) => {
             if (el.classList.contains('is-visible')) return;
             const rect = el.getBoundingClientRect();
@@ -124,6 +124,6 @@
         });
     };
 
-    setTimeout(fallbackReveal, 400);
-    window.addEventListener('load', fallbackReveal, { once: true });
+    setTimeout(fallbackRevealHandler, 400);
+    window.addEventListener('load', fallbackRevealHandler, { once: true });
 })();

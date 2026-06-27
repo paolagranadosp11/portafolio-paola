@@ -8,6 +8,7 @@
 .hero {
     position: relative;
     min-height: 100vh;
+    min-height: 100svh;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -58,16 +59,16 @@
     z-index: 2;
     will-change: transform;
 }
-.hero__glow--1 {
+.hero__glow--left {
     width: 35rem;
-    height: 35rem;
+    min-height: 35rem;
     background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
     top: -10%; left: -5%;
     animation: driftSlow 22s ease-in-out infinite alternate;
 }
-.hero__glow--2 {
+.hero__glow--right {
     width: 40rem;
-    height: 40rem;
+    min-height: 40rem;
     background: radial-gradient(circle, var(--color-purple) 0%, transparent 70%);
     bottom: -15%; right: -5%;
     animation: driftSlowAlt 26s ease-in-out infinite alternate;
@@ -106,7 +107,7 @@
 .hero__memoji-wrap {
     position: relative;
     width: 17rem;
-    height: 17rem;
+    min-height: 17rem;
     border-radius: var(--radius-md);
     background: rgba(10, 10, 15, 0.7);
     backdrop-filter: blur(0.75rem);
@@ -115,9 +116,9 @@
     justify-content: center;
     align-items: center;
     padding: var(--space-md);
-    border: 0.0625rem solid rgba(0, 212, 255, 0.35);
+    border: 0.0625rem solid var(--color-accent-35);
     box-shadow: 0 1.25rem 3.125rem rgba(0, 0, 0, 0.55),
-                0 0 1.875rem rgba(0, 212, 255, 0.08);
+                0 0 1.875rem var(--color-accent-08);
     overflow: hidden;
 }
 .hero__memoji {
@@ -145,7 +146,7 @@
     animation: blurReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
     color: var(--color-text-primary);
 }
-.gradient-text {
+.hero__gradient-text {
     background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-blue) 50%, var(--color-purple) 100%);
     background-clip: text;
     -webkit-background-clip: text;
@@ -200,16 +201,16 @@
 .btn--primary {
     background: var(--color-accent);
     color: var(--color-bg-primary);
-    box-shadow: 0 0 0 0.0625rem rgba(0, 212, 255, 0.3), 0 0.125rem 0.5rem rgba(0, 212, 255, 0.2);
+    box-shadow: 0 0 0 0.0625rem var(--color-accent-35), 0 0.125rem 0.5rem var(--color-accent-20);
 }
 .btn--primary:hover {
     background: var(--color-accent-dim);
     transform: translateY(-0.2rem) scale(1.02);
-    box-shadow: 0 0.5rem 1.5rem rgba(0, 212, 255, 0.35), 0 0 2.5rem rgba(0, 212, 255, 0.15);
+    box-shadow: 0 0.5rem 1.5rem var(--color-accent-35), 0 0 2.5rem var(--color-accent-15);
 }
 .btn--primary:active {
     transform: translateY(0) scale(0.97);
-    box-shadow: 0 0 0.5rem rgba(0, 212, 255, 0.2);
+    box-shadow: 0 0 0.5rem var(--color-accent-20);
 }
 .btn--secondary {
     background: var(--color-glass-bg);
@@ -218,9 +219,9 @@
 }
 .btn--secondary:hover {
     background: var(--color-glass-hover);
-    border-color: rgba(0, 212, 255, 0.3);
+    border-color: var(--color-accent-35);
     transform: translateY(-0.2rem) scale(1.02);
-    box-shadow: 0 0.5rem 1.5rem rgba(0, 212, 255, 0.1);
+    box-shadow: 0 0.5rem 1.5rem var(--color-accent-08);
 }
 .btn--secondary:active {
     transform: translateY(0) scale(0.97);
@@ -239,7 +240,7 @@
     .hero__right { order: 2; align-items: center; }
     .hero__subtitle { margin: 0 auto var(--space-xl); }
     .hero__actions  { justify-content: center; }
-    .hero__memoji-wrap { width: 14rem; height: 14rem; }
+    .hero__memoji-wrap { width: 14rem; min-height: 14rem; }
 }
 
 @media (max-width: 480px) {
@@ -249,7 +250,7 @@
         gap: var(--space-lg);
     }
 
-    .hero__memoji-wrap { width: 10rem; height: 10rem; }
+    .hero__memoji-wrap { width: 10rem; min-height: 10rem; }
     .hero__title { font-size: clamp(1.75rem, 9vw, 2.4rem); }
     .hero__subtitle { min-height: 4rem; font-size: var(--text-sm); }
     .hero__actions { flex-direction: column; align-items: center; }

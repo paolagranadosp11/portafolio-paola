@@ -87,7 +87,7 @@
     to {
         opacity: 1;
         transform: scale(1);
-        box-shadow: 0 0 1.5rem rgba(0, 212, 255, 0.08);
+        box-shadow: 0 0 1.5rem var(--color-accent-08);
     }
 }
 
@@ -104,8 +104,8 @@
 
 /* Pulso de brillo — para el dot de disponibilidad en el hero */
 @keyframes glowPulse {
-    0%, 100% { box-shadow: 0 0 1.25rem rgba(0, 212, 255, 0.1); }
-    50%       { box-shadow: 0 0 2rem rgba(0, 212, 255, 0.35); }
+    0%, 100% { box-shadow: 0 0 1.25rem var(--color-accent-08); }
+    50%       { box-shadow: 0 0 2rem var(--color-accent-35); }
 }
 
 /* Desplazamiento de fondo para gradientes animados */
@@ -125,14 +125,14 @@
 /* Pulsación de borde — para cards en estado activo */
 @keyframes borderGlow {
     0%, 100% { border-color: rgba(0, 212, 255, 0.2); }
-    50%       { border-color: rgba(0, 212, 255, 0.55); }
+    50%       { border-color: var(--color-accent-60); }
 }
 
 /*  Pulso de punto activo — para dots de timeline y testimonios.
     Crea un anillo que se expande y desvanece. */
 @keyframes dotPulse {
     0% {
-        box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.5);
+        box-shadow: 0 0 0 0 var(--color-accent-60);
     }
     70% {
         box-shadow: 0 0 0 0.6rem rgba(0, 212, 255, 0);
@@ -167,7 +167,7 @@
 /*  Breve destello al completarse la barra de skill */
 @keyframes skillComplete {
     0%   { box-shadow: 0 0 0 rgba(0, 212, 255, 0); }
-    50%  { box-shadow: 0 0 1rem rgba(0, 212, 255, 0.6); }
+    50%  { box-shadow: 0 0 1rem var(--color-accent-60); }
     100% { box-shadow: 0 0 0.25rem rgba(0, 212, 255, 0.2); }
 }
 

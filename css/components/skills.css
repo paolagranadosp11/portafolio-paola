@@ -11,6 +11,8 @@
     gap: var(--space-lg);
     max-width: 43.75rem;
     margin: 0 auto;
+    list-style: none;
+    padding: 0;
 }
 
 .skill__item {
@@ -33,8 +35,7 @@
     color: var(--color-accent);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    margin-left: auto;
-    margin-right: var(--space-sm);
+    margin: 0 var(--space-sm) 0 auto;
     /*  Transición suave para el cambio numérico del contador */
     transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -146,6 +147,15 @@
 
 @media (max-width: 480px) {
     .skills__grid { grid-template-columns: 1fr; }
+}
+
+/*  Aumento de touch targets en dispositivos tactiles  */
+@media (hover: none) and (pointer: coarse) {
+    .skill__toggle {
+        width: 2.75rem;
+        height: 2.75rem;
+        font-size: var(--text-lg);
+    }
 }
 
 /*  Reduced motion — desactiva el shimmer y el pulso pero conserva el llenado */

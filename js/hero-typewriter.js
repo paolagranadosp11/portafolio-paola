@@ -46,14 +46,53 @@
     let rafId = null;
     let timeoutId = null;
 
-    subtitleEl.textContent = '';
-    subtitleEl.style.opacity = '1';
-
     /*  Creación del cursor parpadeante  */
     const caretEl = document.createElement('span');
     caretEl.className = 'hero__caret';
     caretEl.setAttribute('aria-hidden', 'true');
+
+    subtitleEl.textContent = '';
+    subtitleEl.style.opacity = '1';
     subtitleEl.appendChild(caretEl);
+
+    /*  Fase de escritura: agrega un carácter y avanza el índice  */
+    const writePhase = (currentPhrase) => {
+        const nextText = currentPhrase.substring(0, charIndex + 1);
+        subtitleEl.innerHTML = '';
+        subtitleEl.appendChild(document.createTextNode(nextText));
+        subtitleEl.appendChild(caretEl);
+        charIndex++;
+
+        if (charIndex === currentPhrase.length) {
+            isDeleting = true;
+            timeoutId = setTimeout(() => {
+                lastTime = 0;
+                rafId = requestAnimationFrame(tick);
+            }, waitEnd);
+        } else {
+            rafId = requestAnimationFrame(tick);
+        }
+    };
+
+    /*  Fase de borrado: elimina un carácter y reinicia si llega a 0  */
+    const deletePhase = (currentPhrase) => {
+        const nextText = currentPhrase.substring(0, charIndex - 1);
+        subtitleEl.innerHTML = '';
+        subtitleEl.appendChild(document.createTextNode(nextText));
+        subtitleEl.appendChild(caretEl);
+        charIndex--;
+
+        if (charIndex === 0) {
+            isDeleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            timeoutId = setTimeout(() => {
+                lastTime = 0;
+                rafId = requestAnimationFrame(tick);
+            }, waitStart);
+        } else {
+            rafId = requestAnimationFrame(tick);
+        }
+    };
 
     /*  Bucle de renderizado del typewriter  */
     const tick = (timestamp) => {
@@ -67,43 +106,7 @@
 
         if (elapsed >= speed) {
             lastTime = timestamp;
-
-            if (!isDeleting) {
-                /*  Fase: Escribir  */
-                const nextText = currentPhrase.substring(0, charIndex + 1);
-                subtitleEl.innerHTML = '';
-                subtitleEl.appendChild(document.createTextNode(nextText));
-                subtitleEl.appendChild(caretEl);
-                charIndex++;
-
-                if (charIndex === currentPhrase.length) {
-                    isDeleting = true;
-                    timeoutId = setTimeout(() => {
-                        lastTime = 0;
-                        rafId = requestAnimationFrame(tick);
-                    }, waitEnd);
-                } else {
-                    rafId = requestAnimationFrame(tick);
-                }
-            } else {
-                /*  Fase: Borrar  */
-                const nextText = currentPhrase.substring(0, charIndex - 1);
-                subtitleEl.innerHTML = '';
-                subtitleEl.appendChild(document.createTextNode(nextText));
-                subtitleEl.appendChild(caretEl);
-                charIndex--;
-
-                if (charIndex === 0) {
-                    isDeleting = false;
-                    phraseIndex = (phraseIndex + 1) % phrases.length;
-                    timeoutId = setTimeout(() => {
-                        lastTime = 0;
-                        rafId = requestAnimationFrame(tick);
-                    }, waitStart);
-                } else {
-                    rafId = requestAnimationFrame(tick);
-                }
-            }
+            isDeleting ? deletePhase(currentPhrase) : writePhase(currentPhrase);
         } else {
             rafId = requestAnimationFrame(tick);
         }

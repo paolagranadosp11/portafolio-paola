@@ -26,7 +26,7 @@
     background: linear-gradient(
         90deg,
         transparent,
-        rgba(0, 212, 255, 0.4),
+        var(--color-accent-35),
         transparent
     );
     animation: shimmer 3s linear infinite;
@@ -78,9 +78,9 @@
 
 .footer__social-link:hover {
     color: var(--color-accent);
-    border-color: rgba(0, 212, 255, 0.4);
+    border-color: var(--color-accent-35);
     transform: translateY(-0.3rem) scale(1.1);
-    box-shadow: 0 0.5rem 1.25rem rgba(0, 212, 255, 0.2);
+    box-shadow: 0 0.5rem 1.25rem var(--color-accent-20);
 }
 
 .footer__social-link:active {
@@ -191,7 +191,7 @@
     background: var(--color-accent);
     border-color: var(--color-accent);
     transform: translateY(-0.25rem) scale(1.05);
-    box-shadow: 0 0.5rem 1.25rem rgba(0, 212, 255, 0.3);
+    box-shadow: 0 0.5rem 1.25rem var(--color-accent-35);
 }
 
 .footer__back-to-top:active {

@@ -9,11 +9,11 @@
 
     const currentYearEl = document.getElementById('currentYear');
 
-    const updateCurrentYear = () => {
+    const updateCurrentYearHandler = () => {
         if (currentYearEl) {
             currentYearEl.textContent = new Date().getFullYear().toString();
         }
     };
 
-    document.addEventListener('DOMContentLoaded', updateCurrentYear);
+    document.addEventListener('DOMContentLoaded', updateCurrentYearHandler);
 })();

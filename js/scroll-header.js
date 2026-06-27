@@ -4,7 +4,7 @@
     Responsabilidades: (1) Header opaco al scrollear, (2) Barra de
     progreso de scroll.
     --------------------------------------------------------------------------
-    Orden: 1. Constantes -> 2. Funciones -> 3. Asignacion de eventos
+    Orden: 1. Constantes -> 2. Variables -> 3. Funciones -> 4. Eventos
     ========================================================================== */
 
 (function () {
@@ -12,6 +12,8 @@
 
     const header = document.getElementById('header');
     const scrollProgress = document.getElementById('scrollProgress');
+
+    let ticking = false;
 
     const headerScrollHandler = () => {
         header.classList.toggle('header--scrolled', window.scrollY > 50);
@@ -26,8 +28,17 @@
         scrollProgress.setAttribute('aria-valuenow', Math.round(scrollPercent));
     };
 
-    window.addEventListener('scroll', headerScrollHandler, { passive: true });
-    window.addEventListener('scroll', scrollProgressHandler, { passive: true });
+    const scrollHandler = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            headerScrollHandler();
+            scrollProgressHandler();
+            ticking = false;
+        });
+    };
+
+    window.addEventListener('scroll', scrollHandler, { passive: true });
 
     document.addEventListener('DOMContentLoaded', () => {
         headerScrollHandler();

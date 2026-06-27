@@ -4,13 +4,15 @@
     y activa los dots al hacer scroll.
     Responsabilidad unica: Timeline progress + dots.
     --------------------------------------------------------------------------
-    Orden: 1. Constantes -> 2. Funciones -> 3. Asignacion de eventos
+    Orden: 1. Constantes -> 2. Variables -> 3. Funciones -> 4. Eventos
     ========================================================================== */
 
 (function () {
     'use strict';
 
     const timelineProgress = document.getElementById('timelineProgress');
+
+    let ticking = false;
 
     const updateTimelineDots = (viewportHeight) => {
         const timelineItems = document.querySelectorAll('.timeline__item');
@@ -41,7 +43,16 @@
         updateTimelineDots(viewportHeight);
     };
 
-    window.addEventListener('scroll', timelineScrollHandler, { passive: true });
+    const scrollHandler = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            timelineScrollHandler();
+            ticking = false;
+        });
+    };
+
+    window.addEventListener('scroll', scrollHandler, { passive: true });
 
     document.addEventListener('DOMContentLoaded', () => {
         timelineScrollHandler();

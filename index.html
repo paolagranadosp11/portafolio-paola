@@ -18,10 +18,12 @@
     <meta property="og:description" content="Portfolio profesional de Sandra Paola Granados Pachón. DBA Senior con más de 10 años de experiencia en bases de datos, cloud y BI.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sandragranados.dev">
+    <meta property="og:image" content="https://sandragranados.dev/assets/og-image.jpg">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Sandra Granados | DBA Senior &amp; Cloud Architect">
     <meta name="twitter:description" content="Portfolio profesional de Sandra Paola Granados Pachón. DBA Senior con más de 10 años de experiencia en bases de datos, cloud y BI.">
+    <meta name="twitter:image" content="https://sandragranados.dev/assets/og-image.jpg">
 
     <link rel="icon" type="image/png" href="assets/memoji-paola.png">
     <link rel="apple-touch-icon" href="assets/memoji-paola.png">
@@ -52,7 +54,7 @@
 <body>
 
     <!--  Enlace de accesibilidad para saltar al contenido principal  -->
-    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+    <a href="#main-content" class="skip-link" title="Saltar al contenido principal">Saltar al contenido principal</a>
 
     <!--  Cursor personalizado — solo visible en dispositivos con puntero fino.
           En móvil el CSS y JS lo deshabilitan automáticamente.  -->
@@ -70,7 +72,7 @@
         </div>
     </div>
 
-    <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="scroll__progress" id="scrollProgress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
 
     <!--  Sección: Header / Navegación  -->
     <header class="header" id="header">
@@ -78,7 +80,7 @@
             <a href="#" class="header__logo" title="Ir al inicio">
                 <picture class="header__logo-picture">
                     <source srcset="assets/memoji-paola.webp" type="image/webp">
-                    <img src="assets/memoji-paola.png" alt="Memoji de Sandra Paola Granados" class="header__logo-img">
+                    <img src="assets/memoji-paola.jpg" alt="Memoji de Sandra Paola Granados" class="header__logo-img" loading="lazy">
                 </picture>
             </a>
 
@@ -113,7 +115,9 @@
                 muted
                 loop
                 playsinline
-                preload="none">
+                preload="none"
+                poster="assets/memoji-paola.webp"
+                >
                 <source src="assets/hero-video.webm" type="video/webm">
                 <source src="assets/hero-video.mp4" type="video/mp4">
             </video>
@@ -123,20 +127,23 @@
         <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
 
         <!--  Glows de profundidad sobre el canvas  -->
-        <div class="hero__glow hero__glow--1" aria-hidden="true"></div>
-        <div class="hero__glow hero__glow--2" aria-hidden="true"></div>
+        <div class="hero__glow hero__glow--left" aria-hidden="true"></div>
+        <div class="hero__glow hero__glow--right" aria-hidden="true"></div>
 
         <div class="hero__overlay"></div>
 
         <div class="hero__grid container">
             <div class="hero__left">
                 <div class="hero__memoji-wrap">
-                    <img src="assets/memoji.gif" alt="Memoji animado de Sandra Paola Granados" class="hero__memoji" loading="eager">
+                    <picture>
+                        <source srcset="assets/memoji-paola.webp" type="image/webp">
+                        <img src="assets/memoji.gif" alt="Memoji animado de Sandra Paola Granados" class="hero__memoji" loading="lazy">
+                    </picture>
                 </div>
             </div>
             <div class="hero__right">
                 <h1 class="hero__title">
-                    Sandra <span class="gradient-text">Granados</span>
+                    Sandra <span class="hero__gradient-text">Granados</span>
                 </h1>
 
                 <p class="hero__subtitle" id="heroSubtitle">
@@ -181,7 +188,9 @@
                             muted
                             loop
                             playsinline
-                            preload="none">
+                            preload="none"
+                            poster="assets/memoji-paola.webp"
+                            >
                             <source src="assets/proyecto-migracion.webm" type="video/webm">
                             <source src="assets/proyecto-migracion.mp4" type="video/mp4">
                         </video>
@@ -208,7 +217,9 @@
                             muted
                             loop
                             playsinline
-                            preload="none">
+                            preload="none"
+                            poster="assets/memoji-paola.webp"
+                            >
                             <source src="assets/proyecto-datawarehouse.webm" type="video/webm">
                             <source src="assets/proyecto-datawarehouse.mp4" type="video/mp4">
                         </video>
@@ -235,7 +246,9 @@
                             muted
                             loop
                             playsinline
-                            preload="none">
+                            preload="none"
+                            poster="assets/memoji-paola.webp"
+                            >
                             <source src="assets/proyecto-etl.webm" type="video/webm">
                             <source src="assets/proyecto-etl.mp4" type="video/mp4">
                         </video>
@@ -262,7 +275,9 @@
                             muted
                             loop
                             playsinline
-                            preload="none">
+                            preload="none"
+                            poster="assets/memoji-paola.webp"
+                            >
                             <source src="assets/proyecto-optimizacion.webm" type="video/webm">
                             <source src="assets/proyecto-optimizacion.mp4" type="video/mp4">
                         </video>
@@ -286,10 +301,10 @@
 
             <!--  Controles de navegación  -->
             <button class="carousel__btn carousel__btn--prev" id="carouselPrev" aria-label="Proyecto anterior" title="Anterior">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                <svg class="carousel__btn-icon" aria-hidden="true"><use href="#icon-arrow-left"/></svg>
             </button>
             <button class="carousel__btn carousel__btn--next" id="carouselNext" aria-label="Proyecto siguiente" title="Siguiente">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                <svg class="carousel__btn-icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
             </button>
 
             <!--  Indicadores de posición  -->
@@ -335,7 +350,7 @@
                         </svg>
                         <picture class="about__photo-picture">
                             <source srcset="assets/memoji-paola.webp" type="image/webp">
-                            <img src="assets/memoji-paola.png" alt="Memoji profesional de Sandra Paola Granados Pachón" loading="lazy" class="about__photo-img">
+                            <img src="assets/memoji-paola.jpg" alt="Memoji profesional de Sandra Paola Granados Pachón" loading="lazy" class="about__photo-img">
                         </picture>
                     </div>
                     <p class="about__description">
@@ -445,8 +460,8 @@
 
             <div class="about__skills-wrapper">
                 <h3 class="about__skills-title">Habilidades Tecnicas</h3>
-                <div class="skills__grid">
-                    <div class="skill__item reveal">
+                <ul class="skills__grid">
+                    <li class="skill__item reveal">
                         <div class="skill__header">
                             <span class="skill__name">SQL Server</span>
                             <span class="skill__percentage" data-target="95">0%</span>
@@ -454,8 +469,8 @@
                         <div class="skill__bar">
                             <div class="skill__bar-fill" data-width="95"></div>
                         </div>
-                    </div>
-                    <div class="skill__item reveal">
+                    </li>
+                    <li class="skill__item reveal">
                         <div class="skill__header">
                             <span class="skill__name">PostgreSQL</span>
                             <span class="skill__percentage" data-target="90">0%</span>
@@ -463,8 +478,8 @@
                         <div class="skill__bar">
                             <div class="skill__bar-fill" data-width="90"></div>
                         </div>
-                    </div>
-                    <div class="skill__item reveal">
+                    </li>
+                    <li class="skill__item reveal">
                         <div class="skill__header">
                             <span class="skill__name">Azure &amp; ADF</span>
                             <span class="skill__percentage" data-target="90">0%</span>
@@ -472,8 +487,8 @@
                         <div class="skill__bar">
                             <div class="skill__bar-fill" data-width="90"></div>
                         </div>
-                    </div>
-                    <div class="skill__item reveal">
+                    </li>
+                    <li class="skill__item reveal">
                         <div class="skill__header">
                             <span class="skill__name">AWS</span>
                             <span class="skill__percentage" data-target="85">0%</span>
@@ -481,8 +496,8 @@
                         <div class="skill__bar">
                             <div class="skill__bar-fill" data-width="85"></div>
                         </div>
-                    </div>
-                    <div class="skill__item reveal">
+                    </li>
+                    <li class="skill__item reveal">
                         <div class="skill__header">
                             <span class="skill__name">Power BI</span>
                             <span class="skill__percentage" data-target="85">0%</span>
@@ -490,8 +505,8 @@
                         <div class="skill__bar">
                             <div class="skill__bar-fill" data-width="85"></div>
                         </div>
-                    </div>
-                    <div class="skill__item reveal">
+                    </li>
+                    <li class="skill__item reveal">
                         <div class="skill__header">
                             <span class="skill__name">Oracle &amp; MongoDB</span>
                             <span class="skill__percentage" data-target="80">0%</span>
@@ -499,15 +514,16 @@
                         <div class="skill__bar">
                             <div class="skill__bar-fill" data-width="80"></div>
                         </div>
-                    </div>
-                </div>
+                    </li>
+                </ul>
             </div>
         </div>
     </section>
     <!--  Fin: Sobre Mí  -->
 
     <!--  Sección: Video Reel — separador visual cinematográfico entre Trayectoria y Servicios  -->
-    <section class="video-reel" id="video-reel" aria-label="Video de trayectoria profesional">
+    <section class="video-reel" id="video-reel" aria-labelledby="video-reel-title">
+        <h2 class="sr-only" id="video-reel-title">Video de Trayectoria</h2>
         <div class="video-reel__wrapper">
             <video
                 class="video-reel__video"
@@ -515,7 +531,9 @@
                 muted
                 loop
                 playsinline
-                preload="none">
+                preload="none"
+                poster="assets/memoji-paola.webp"
+                >
                 <source src="assets/video-reel.webm" type="video/webm">
                 <source src="assets/video-reel.mp4" type="video/mp4">
             </video>
@@ -747,7 +765,7 @@
                     <a href="https://github.com/paolagranadosp11" target="_blank" rel="noreferrer" class="footer__social-link flex-center" title="Visitar perfil de GitHub de Sandra Granados" aria-label="GitHub">
                         <svg class="footer__social-icon" aria-hidden="true"><use href="#icon-github"/></svg>
                     </a>
-                    <a href="mailto:paolagranadosp@hotmail.com" class="footer__social-link flex-center" title="Enviar correo a Sandra Granados" aria-label="Correo electrónico">
+                    <a href="mailto:paolagranadosp@hotmail.com" target="_blank" rel="noreferrer" class="footer__social-link flex-center" title="Enviar correo a Sandra Granados" aria-label="Correo electrónico">
                         <svg class="footer__social-icon" aria-hidden="true"><use href="#icon-mail"/></svg>
                     </a>
                 </div>
@@ -767,8 +785,8 @@
                 <h3 class="footer__heading">Contacto</h3>
                 <ul class="footer__links">
                     <li><span class="footer__link footer__link--muted">Bogotá, Colombia</span></li>
-                    <li><a href="tel:+573222296187" class="footer__link" title="Llamar a Sandra Granados">+57 322 229 6187</a></li>
-                    <li><a href="mailto:paolagranadosp@hotmail.com" class="footer__link" title="Enviar correo a Sandra Granados">paolagranadosp@hotmail.com</a></li>
+                    <li><a href="tel:+573222296187" target="_blank" rel="noreferrer" class="footer__link" title="Llamar a Sandra Granados">+57 322 229 6187</a></li>
+                    <li><a href="mailto:paolagranadosp@hotmail.com" target="_blank" rel="noreferrer" class="footer__link" title="Enviar correo a Sandra Granados">paolagranadosp@hotmail.com</a></li>
                 </ul>
             </div>
         </div>
@@ -825,6 +843,16 @@
                 <path d="M208,160H48l80-80Z" opacity="0.2"/>
                 <path d="M213.66,154.34l-80-80a8,8,0,0,0-11.32,0l-80,80A8,8,0,0,0,48,168H208a8,8,0,0,0,5.66-13.66ZM67.31,152,128,91.31,188.69,152Z"/>
             </symbol>
+            <!--  Icono: Arrow Left - Phosphor Duotone  -->
+            <symbol id="icon-arrow-left" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z" opacity="0.2"/>
+                <path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/>
+            </symbol>
+            <!--  Icono: Arrow Right - Phosphor Duotone  -->
+            <symbol id="icon-arrow-right" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M90.34,53.66a8,8,0,0,1,11.32-11.32l80,80a8,8,0,0,1,0,11.32l-80,80a8,8,0,0,1-11.32-11.32L164.69,128Z" opacity="0.2"/>
+                <path d="M90.34,53.66a8,8,0,0,1,11.32-11.32l80,80a8,8,0,0,1,0,11.32l-80,80a8,8,0,0,1-11.32-11.32L164.69,128Z"/>
+            </symbol>
             <!--  Icono: Envelope (Mail) - Phosphor Duotone  -->
             <symbol id="icon-mail" viewBox="0 0 256 256" fill="currentColor">
                 <path d="M224,56l-96,88L32,56Z" opacity="0.2"/>
@@ -853,6 +881,7 @@
     <script src="js/ux.js" defer></script>
     <script src="js/year.js" defer></script>
     <script src="js/form.js" defer></script>
+    <script src="js/parallax.js" defer></script>
     <script src="js/hero-typewriter.js" defer></script>
     <script src="js/cursor.js" defer></script>
 </body>

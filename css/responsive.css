@@ -12,8 +12,8 @@
         position: fixed;
         inset: 0;
         background: rgba(10, 10, 15, 0.98);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(1.25rem);
+        -webkit-backdrop-filter: blur(1.25rem);
         display: flex;
         align-items: center;
         justify-content: center;

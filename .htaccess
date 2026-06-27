@@ -45,6 +45,10 @@
 
     #  Iconos: 1 ano.
     ExpiresByType image/x-icon "access plus 1 year"
+
+    #  Videos: 1 ano. Formatos webm y mp4.
+    ExpiresByType video/webm "access plus 1 year"
+    ExpiresByType video/mp4 "access plus 1 year"
 </IfModule>
 
 #  --------------------------------------------------------------------------

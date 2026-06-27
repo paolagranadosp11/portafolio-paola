@@ -101,14 +101,19 @@
 
 .about__cert-item:hover {
     transform: translateY(-0.3rem) scale(1.02);
-    box-shadow: 0 1rem 2rem rgba(0, 212, 255, 0.15);
-    border-color: rgba(0, 212, 255, 0.3);
+    box-shadow: 0 1rem 2rem var(--color-accent-15);
+    border-color: var(--color-accent-35);
+}
+
+.about__cert-item:active {
+    transform: translateY(-0.1rem) scale(1.01);
 }
 
 .about__cert-img {
     width: 100%;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
+    object-position: center 20%;
     display: block;
     transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -153,10 +158,6 @@
 
     .about__certs-gallery {
         grid-template-columns: 1fr;
-    }
-
-    .about__cert-img {
-        aspect-ratio: 4 / 3;
     }
 }
 

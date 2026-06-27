@@ -34,25 +34,16 @@
     let progressStart   = null;
     let isHovered       = false;
 
-    /*  Desplaza el track a la posición del slide indicado.
-        Parámetro: index = índice del slide destino */
-    const moveTo = (index) => {
-        currentIndex = (index + slides.length) % slides.length;
-
-        /* Mover el track horizontalmente */
-        track.style.transform = `translateX(-${currentIndex * 100}%)`;
-
-        /* Actualizar clases activas para animación del slide visible */
+    /*  Actualiza clases activas y controla reproducción de videos  */
+    const updateSlideStates = () => {
         slides.forEach((slide, i) => {
             const isActive = i === currentIndex;
             slide.classList.toggle('is-active', isActive);
             slide.setAttribute('aria-hidden', String(!isActive));
 
-            /* Pausar o reproducir videos según visibilidad */
             const video = slide.querySelector('.carousel__video');
             if (!video) return;
 
-            /* Cargar el video la primera vez que se activa */
             if (isActive) {
                 if (!video.src && video.querySelector) {
                     const src = video.querySelector('source');
@@ -63,15 +54,24 @@
                 video.pause();
             }
         });
+    };
 
-        /* Actualizar dots indicadores */
+    /*  Actualiza los dots indicadores de posición  */
+    const updateDots = () => {
         dots.forEach((dot, i) => {
             const isActive = i === currentIndex;
             dot.classList.toggle('is-active', isActive);
             dot.setAttribute('aria-selected', String(isActive));
         });
+    };
 
-        /* Reiniciar la barra de progreso */
+    /*  Desplaza el track a la posición del slide indicado.
+        Parámetro: index = índice del slide destino */
+    const moveTo = (index) => {
+        currentIndex = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        updateSlideStates();
+        updateDots();
         resetProgressBar();
     };
 

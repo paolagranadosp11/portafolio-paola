@@ -61,11 +61,13 @@
         toggleBtn.setAttribute('aria-label', 'Ver detalle de habilidad');
         toggleBtn.innerHTML = '<span class="skill__toggle-icon">+</span>';
 
-        toggleBtn.addEventListener('click', (e) => {
+        const toggleBtnClickHandler = (e) => {
             e.stopPropagation();
             const detail = item.querySelector('.skill__detail');
             togglePanel(item, toggleBtn, detail);
-        });
+        };
+
+        toggleBtn.addEventListener('click', toggleBtnClickHandler);
 
         return toggleBtn;
     };
